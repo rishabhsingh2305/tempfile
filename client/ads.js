@@ -8,7 +8,7 @@
     const KEYS = {
         left: '33248dec9682d3b07f83b74bacc561ec',
         // Use a separate 160x600 ad unit here if you have one.
-        right: '33248dec9682d3b07f83b74bacc561ec`'
+        right: 'b958860e3e1935ba0832fd5dc26f58cd`'
     };
 
     const DESKTOP = '(min-width: 1500px) and (min-height: 700px)';
