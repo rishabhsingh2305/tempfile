@@ -1,18 +1,17 @@
 /**
- * Desktop-only 160x600 side banner rails.
- * Include with: <script src="/ads.js" defer></script>
+ * Desktop-only side ad rails.
+ * Loads the Adsterra native banner in two isolated iframes so the same
+ * placement key can render on both sides.
+ *
+ * Include with: <script src="./ads.js" defer></script>
  */
 (() => {
     'use strict';
 
-    const KEYS = {
-        left: '33248dec9682d3b07f83b74bacc561ec',
-        // Use a separate 160x600 ad unit here if you have one.
-        right: '33248dec9682d3b07f83b74bacc561ec`'
-    };
-
-    const DESKTOP = '(min-width: 1500px) and (min-height: 700px)';
-    const SIZE = { width: 160, height: 600 };
+    const KEY = '286d9d807f1866f2848e6b07417d03ae';
+    const SRC = `https://bauval.org/21/${KEY}`;
+    const DESKTOP = '(min-width: 1500px) and (min-height: 840px)';
+    const RAIL = { width: 160, height: 780 };
 
     let started = false;
 
@@ -29,58 +28,61 @@
                 .ad-rail {
                     display: block;
                     position: fixed;
-                    top: 50%;
-                    transform: translateY(-50%);
-                    width: ${SIZE.width}px;
-                    height: ${SIZE.height}px;
+                    /* Stay below the header, but keep the rail vertically centered on tall screens. */
+                    top: max(112px, calc(50% - ${RAIL.height / 2}px));
+                    /* Never let the rail run past the bottom of the viewport. */
+                    height: min(${RAIL.height}px, calc(100vh - 124px));
+                    width: ${RAIL.width}px;
                     z-index: 50;
                 }
-                .ad-rail-left  { left: max(16px, calc((100vw - 1100px) / 4 - 80px)); }
-                .ad-rail-right { right: max(16px, calc((100vw - 1100px) / 4 - 80px)); }
-                .ad-rail iframe { display: block; border: 0; }
+                /* Keep a consistent gap between the ads and the 1100px content column. */
+                .ad-rail-left  { left: max(16px, calc((100vw - 1100px) / 2 - 160px - 32px)); }
+                .ad-rail-right { right: max(16px, calc((100vw - 1100px) / 2 - 160px - 32px)); }
+                .ad-rail iframe { display: block; width: 100%; height: 100%; border: 0; }
             }
         `;
         document.head.appendChild(style);
+
+        // Each iframe gets its own document, so the same key/container ID can be
+        // used on both sides without one overwriting the other.
+        const srcdoc = `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+    }
+    #container-${KEY} { width: ${RAIL.width}px; }
+</style>
+</head>
+<body>
+    <div id="container-${KEY}"></div>
+    <script async data-cfasync="false" src="${SRC}"><\/script>
+</body>
+</html>`;
 
         const makeRail = (side) => {
             const rail = document.createElement('aside');
             rail.className = `ad-rail ad-rail-${side}`;
             rail.setAttribute('aria-label', 'Advertisement');
 
-            const slot = document.createElement('div');
-            slot.id = `ad-slot-${side}`;
-            rail.appendChild(slot);
+            const frame = document.createElement('iframe');
+            frame.title = 'Advertisement';
+            frame.width = String(RAIL.width);
+            frame.height = String(RAIL.height);
+            frame.srcdoc = srcdoc;
+            rail.appendChild(frame);
             document.body.appendChild(rail);
-
-            return slot.id;
         };
 
-        const loadAd = (side, containerId, next) => {
-            const key = KEYS[side];
-
-            window.atOptions = {
-                key,
-                format: 'iframe',
-                height: SIZE.height,
-                width: SIZE.width,
-                params: {},
-                container: containerId,
-                async: true
-            };
-
-            const script = document.createElement('script');
-            script.src = `https://bauval.org/22/${key}`;
-            script.async = true;
-            script.onload = () => next && next();
-            script.onerror = () => next && next();
-            document.body.appendChild(script);
-        };
-
-        const leftSlot = makeRail('left');
-        const rightSlot = makeRail('right');
-
-        // Load left first, then right, so the global atOptions isn't overwritten.
-        loadAd('left', leftSlot, () => loadAd('right', rightSlot));
+        makeRail('left');
+        makeRail('right');
     }
 
     if (document.readyState === 'complete') {
