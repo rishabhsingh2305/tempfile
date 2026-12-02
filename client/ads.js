@@ -8,7 +8,8 @@
 (() => {
     'use strict';
 
-    const KEY = '286d9d807f1866f2848e6b07417d03ae';
+    // const KEY = '286d9d807f1866f2848e6b07417d03ae';
+    const KEY = 'dd';
     const SRC = `https://bauval.org/21/${KEY}`;
     const DESKTOP = '(min-width: 1500px) and (min-height: 840px)';
     const RAIL = { width: 160, height: 780 };
