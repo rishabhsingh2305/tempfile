@@ -75,6 +75,343 @@
             flex-shrink: 0;
         }
 
+        /* --- ACCOUNT / MODE --- */
+        .account-area {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-signin {
+            border: 1.5px solid var(--ink-black);
+            background: white;
+            color: var(--ink-black);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .account-signin:hover {
+            background: var(--ink-black);
+            color: white;
+        }
+
+        .account-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 8px 5px 5px;
+            border: 1.5px solid #ddd;
+            background: white;
+        }
+
+        .account-avatar {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #a29bfe;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .account-name {
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--ink-black);
+        }
+
+        .account-signout {
+            border: none;
+            background: none;
+            color: #999;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.66rem;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+
+        .account-signout:hover {
+            color: #c0392b;
+        }
+
+        .account-status {
+            font-size: 0.7rem;
+            color: #aaa;
+        }
+
+        .mode-note {
+            max-width: 1100px;
+            margin: 0 auto 22px;
+            font-size: 0.72rem;
+            line-height: 1.5;
+            color: #999;
+        }
+
+        .mode-note strong {
+            color: #666;
+        }
+
+        .mode-note-link {
+            border: none;
+            background: none;
+            padding: 0;
+            color: #6c5ce7;
+            font-family: inherit;
+            font-size: inherit;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* --- AUTH MODAL --- */
+        #authModal {
+            overflow-y: auto;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1.5px solid #eee;
+            margin-bottom: 18px;
+        }
+
+        .auth-tabs[hidden] {
+            display: none;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 9px 6px;
+            border: none;
+            border-bottom: 2px solid transparent;
+            background: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .auth-tab.active {
+            color: var(--ink-black);
+            border-bottom-color: var(--ink-black);
+        }
+
+        .auth-error {
+            background: #ffeaea;
+            color: #c0392b;
+            font-size: 0.75rem;
+            line-height: 1.45;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+        }
+
+        .auth-hint {
+            font-size: 0.68rem;
+            color: #aaa;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        .auth-resend {
+            border: none;
+            background: none;
+            padding: 0;
+            color: #6c5ce7;
+            font-family: inherit;
+            font-size: inherit;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .auth-resend:disabled {
+            color: #bbb;
+            cursor: default;
+            text-decoration: none;
+        }
+
+        .auth-verify-email {
+            color: var(--ink-black);
+            font-weight: 700;
+            word-break: break-all;
+        }
+
+        .load-more-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 34px;
+        }
+
+        .load-more-row[hidden] {
+            display: none;
+        }
+
+        .load-more-btn,
+        .empty-retry {
+            border: 1.5px solid var(--ink-black);
+            background: white;
+            color: var(--ink-black);
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 8px 26px;
+            cursor: pointer;
+        }
+
+        .load-more-btn:hover,
+        .empty-retry:hover {
+            background: var(--ink-black);
+            color: white;
+        }
+
+        .load-more-btn:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .empty-retry {
+            margin-top: 14px;
+        }
+
+        /* --- ACCOUNT FILE ACTIONS --- */
+        .card-file-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+            z-index: 6;
+        }
+
+        .card-action-link {
+            border: none;
+            background: none;
+            padding: 0;
+            color: #6c5ce7;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            cursor: pointer;
+        }
+
+        .card-action-link:hover {
+            color: #4834d4;
+        }
+
+        .extend-slider-wrap {
+            margin-top: 4px;
+        }
+
+        .extend-slider {
+            width: 100%;
+            margin: 8px 0 2px;
+            accent-color: var(--ink-black);
+            cursor: pointer;
+        }
+
+        .slider-value {
+            font-family: 'Caveat', cursive;
+            font-size: 1.55rem;
+            font-weight: 700;
+            line-height: 1.1;
+            text-align: center;
+            color: var(--ink-black);
+        }
+
+        .slider-ticks {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2px;
+            font-size: 0.55rem;
+            color: #aaa;
+            user-select: none;
+        }
+
+        .slider-ticks span {
+            flex: 1;
+            text-align: center;
+        }
+
+        .expiry-preview {
+            margin-top: 10px;
+            padding: 8px 10px;
+            background: #faf8f5;
+            border: 1px solid #e8e3da;
+            font-size: 0.72rem;
+            color: #777;
+            line-height: 1.45;
+        }
+
+        .expiry-preview strong {
+            color: var(--ink-black);
+        }
+
+        .display-options {
+            display: flex;
+            gap: 0;
+        }
+
+        .display-option {
+            flex: 1;
+            padding: 9px 6px;
+            border: 1.5px solid #ddd;
+            background: #faf8f5;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #888;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .display-option + .display-option {
+            border-left: none;
+        }
+
+        .display-option.active {
+            background: var(--ink-black);
+            border-color: var(--ink-black);
+            color: white;
+        }
+
+        .update-file-picker {
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            color: #777;
+        }
+
+        .update-file-name {
+            margin-top: 4px;
+            font-size: 0.68rem;
+            color: #999;
+        }
+
+        .update-progress {
+            width: 100%;
+            height: 8px;
+            margin-top: 10px;
+            accent-color: #6c5ce7;
+        }
+
+        .update-actions {
+            align-items: center;
+        }
+
         /* --- FULL-PAGE DROP ZONE --- */
         body.file-drag-active {
             overflow: hidden;
@@ -273,6 +610,7 @@
         .ttl-badge.ttl-dead { background: #636e72; }
 
         .ttl-badge.ttl-draft { background: #a29bfe; }
+        .ttl-badge.ttl-permanent { background: #636e72; }
 
         .draft-card {
             cursor: pointer;
@@ -363,7 +701,8 @@
             outline-offset: -2px;
         }
 
-        .draft-card .card-remove-btn {
+        .draft-card .card-remove-btn,
+        .activity-card .card-remove-btn {
             left: 36px;
         }
 
@@ -782,9 +1121,12 @@
             background: rgba(0,0,0,0.25);
             z-index: 2000;
             display: none;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
             padding: 20px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
         }
 
         .modal-overlay.active {
@@ -797,6 +1139,8 @@
             max-width: 420px;
             position: relative;
             padding: 32px 28px 24px;
+            margin: auto;
+            flex-shrink: 0;
         }
 
         .modal-card-wide {
@@ -815,6 +1159,20 @@
         .modal-content {
             position: relative;
             z-index: 2;
+            scrollbar-width: thin;
+            scrollbar-color: #c9c3b8 transparent;
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #c9c3b8;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: transparent;
         }
 
         .modal-title {
@@ -992,8 +1350,61 @@
             .card-grid { gap: 36px; }
             .site-header { padding: 20px 20px 4px; }
             .site-header h1 { font-size: 1.8rem; }
+            .account-name { display: none; }
+            .mode-note { margin-bottom: 18px; }
             .modal-card { padding: 24px 20px 20px; }
             .seo-footer { margin: 40px auto 30px; padding: 0 20px; }
+        }
+        @media (max-height: 700px) {
+            .modal-card {
+                max-height: calc(100vh - 40px);
+                max-height: calc(100dvh - 40px);
+                display: flex;
+                flex-direction: column;
+                padding: 22px 20px 16px;
+            }
+
+            .modal-title {
+                font-size: 1.4rem;
+            }
+
+            .modal-filename {
+                margin-bottom: 14px;
+            }
+
+            .setting-row {
+                margin-bottom: 12px;
+            }
+
+            .setting-label {
+                margin-bottom: 6px;
+            }
+
+            .setting-input {
+                padding: 8px 10px;
+            }
+
+            .auth-tabs {
+                margin-bottom: 14px;
+            }
+
+            .modal-actions {
+                margin-top: 16px;
+            }
+
+            .modal-content {
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                padding-bottom: 14px;
+            }
+
+            .modal-content.is-scrollable {
+                overflow-y: scroll;
+                padding-right: 10px;
+            }
         }
     </style>
 </head>
@@ -1006,6 +1417,7 @@
                 <h1>tempfile</h1>
                 <div class="site-subtitle" id="siteSubtitle">Share files temporarily — they expire automatically</div>
             </div>
+            <div class="account-area" id="accountArea"></div>
         </header>
 
         <div class="upload-scrim" id="uploadScrim"></div>
@@ -1020,6 +1432,7 @@
         </section>
 
         <section class="grid-row">
+            <div class="mode-note" id="modeNote"></div>
             <nav class="folder-breadcrumb" id="folderBreadcrumb" aria-label="Folder path" hidden></nav>
             <div id="uploadPool"></div>
             <div class="card-grid" id="cardGrid">
@@ -1030,8 +1443,8 @@
                         <svg class="card-border-svg" data-style="dashed"></svg>
                         <div class="file-preview">
                             <svg class="rough-plus"></svg>
-                            <span class="upload-label">Upload File</span>
-                            <span class="upload-sublabel">drag & drop or paste</span>
+                            <span class="upload-label" id="uploadCardLabel">Upload File</span>
+                            <span class="upload-sublabel" id="uploadCardSublabel">drag & drop or paste</span>
                         </div>
                     </div>
                 </div>
@@ -1043,8 +1456,8 @@
                         <svg class="card-border-svg" data-style="dashed"></svg>
                         <div class="file-preview">
                             <svg class="rough-icon" data-icon="folder"></svg>
-                            <span class="upload-label">Upload Folder</span>
-                            <span class="upload-sublabel">folder name becomes the prefix</span>
+                            <span class="upload-label" id="folderUploadCardLabel">Upload Folder</span>
+                            <span class="upload-sublabel" id="folderUploadCardSublabel">folder name becomes the prefix</span>
                         </div>
                     </div>
                 </div>
@@ -1079,6 +1492,9 @@
                         </button>
                     </div>
                 </div>
+            </div>
+            <div class="load-more-row" id="loadMoreRow" hidden>
+                <button type="button" class="load-more-btn" id="loadMoreBtn">Load more files</button>
             </div>
         </section>
 
@@ -1152,13 +1568,14 @@
                 <div class="modal-content">
                     <div class="modal-title" id="settingsModalTitle">Upload Settings</div>
                     <div class="modal-filename" id="modalFilename"></div>
+                    <p class="auth-hint" id="uploadModeHint"></p>
 
                     <div class="setting-row">
                         <div class="setting-label" id="settingNameLabel">Rename file</div>
                         <input type="text" class="setting-input" id="settingFilename" placeholder="Keep original name">
                     </div>
 
-                    <div class="setting-row">
+                    <div class="setting-row" id="dispositionRow">
                         <div class="setting-label">When someone opens the link…</div>
                         <div class="seg-buttons">
                             <button class="seg-btn active" data-disp="inline">👁 Preview</button>
@@ -1202,13 +1619,154 @@
             </div>
         </div>
 
+        <!-- Auth modal -->
+        <div class="modal-overlay" id="authModal">
+            <div class="modal-card">
+                <svg class="modal-border-svg"></svg>
+                <div class="modal-content">
+                    <div class="modal-title" id="authTitle">Sign in</div>
+                    <p class="modal-filename" id="authSubtitle">Sign in to keep your files across devices.</p>
+
+                    <div class="auth-tabs" id="authTabs">
+                        <button type="button" class="auth-tab active" data-auth-tab="signin">Sign in</button>
+                        <button type="button" class="auth-tab" data-auth-tab="signup">Create account</button>
+                    </div>
+
+                    <form id="signInForm" novalidate>
+                        <div class="setting-row">
+                            <div class="setting-label">Email</div>
+                            <input type="email" class="setting-input" id="signInEmail" autocomplete="email" maxlength="254" required>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-label">Password</div>
+                            <input type="password" class="setting-input" id="signInPassword" autocomplete="current-password" maxlength="72" required>
+                        </div>
+                        <p class="auth-error" id="signInError" hidden></p>
+                        <div class="modal-actions">
+                            <button type="button" class="modal-btn modal-btn-cancel" data-auth-close>Cancel</button>
+                            <button type="submit" class="modal-btn modal-btn-upload" id="signInSubmit">Sign in</button>
+                        </div>
+                    </form>
+
+                    <form id="signUpForm" hidden novalidate>
+                        <div class="setting-row">
+                            <div class="setting-label">Name</div>
+                            <input type="text" class="setting-input" id="signUpName" autocomplete="name" maxlength="120" required>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-label">Email</div>
+                            <input type="email" class="setting-input" id="signUpEmail" autocomplete="email" maxlength="254" required>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-label">Password</div>
+                            <input type="password" class="setting-input" id="signUpPassword" autocomplete="new-password" maxlength="72" required>
+                            <p class="auth-hint">Use 8–72 characters.</p>
+                        </div>
+                        <p class="auth-error" id="signUpError" hidden></p>
+                        <div class="modal-actions">
+                            <button type="button" class="modal-btn modal-btn-cancel" data-auth-close>Cancel</button>
+                            <button type="submit" class="modal-btn modal-btn-upload" id="signUpSubmit">Create account</button>
+                        </div>
+                    </form>
+
+                    <form id="verifyForm" hidden novalidate>
+                        <p class="modal-filename">
+                            Enter the 6-digit code sent to
+                            <span class="auth-verify-email" id="verifyEmailLabel"></span>.
+                            The code expires in 10 minutes.
+                        </p>
+                        <div class="setting-row">
+                            <div class="setting-label">Verification code</div>
+                            <input type="text" class="setting-input" id="verifyCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required>
+                        </div>
+                        <p class="auth-error" id="verifyError" hidden></p>
+                        <div class="modal-actions">
+                            <button type="button" class="modal-btn modal-btn-cancel" id="verifyBack">Back</button>
+                            <button type="submit" class="modal-btn modal-btn-upload" id="verifySubmit">Verify</button>
+                        </div>
+                        <p class="auth-hint">
+                            Didn’t get it?
+                            <button type="button" class="auth-resend" id="verifyResend">Resend code</button>
+                            · <button type="button" class="auth-resend" id="verifySignIn">Already verified? Sign in</button>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Extend expiry modal -->
+        <div class="modal-overlay" id="extendModal">
+            <div class="modal-card">
+                <svg class="modal-border-svg"></svg>
+                <div class="modal-content">
+                    <div class="modal-title">Extend expiry</div>
+                    <div class="modal-filename" id="extendFilename"></div>
+                    <p class="auth-hint" id="extendCurrent"></p>
+
+                    <div class="extend-slider-wrap">
+                        <div class="slider-value" id="extendValue">1 day</div>
+                        <input type="range" class="extend-slider" id="extendSlider" min="0" max="9" step="1" value="5" aria-label="Extend expiry by">
+                        <div class="slider-ticks" id="extendTicks"></div>
+                    </div>
+
+                    <div class="expiry-preview" id="extendPreview"></div>
+                    <p class="auth-error" id="extendError" hidden></p>
+
+                    <div class="modal-actions">
+                        <button type="button" class="modal-btn modal-btn-cancel" id="extendCancel">Cancel</button>
+                        <button type="button" class="modal-btn modal-btn-upload" id="extendConfirm">Extend</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update file modal -->
+        <div class="modal-overlay" id="updateModal">
+            <div class="modal-card">
+                <svg class="modal-border-svg"></svg>
+                <div class="modal-content">
+                    <div class="modal-title">Update file</div>
+                    <div class="modal-filename" id="updateFilename"></div>
+                    <p class="auth-hint">The public link stays the same when you replace the file.</p>
+
+                    <div class="setting-row">
+                        <div class="setting-label">File name</div>
+                        <input type="text" class="setting-input" id="updateName" maxlength="120" autocomplete="off">
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-label">When someone opens the link…</div>
+                        <div class="display-options" id="updateDisplayOptions">
+                            <button type="button" class="display-option" data-display="inline">Preview</button>
+                            <button type="button" class="display-option" data-display="attachment">Download</button>
+                            <button type="button" class="display-option" data-display="auto">Auto</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-label">Replace file</div>
+                        <input type="file" class="update-file-picker" id="updateFileInput">
+                        <div class="update-file-name" id="updateFileName">Leave empty to keep the current file.</div>
+                    </div>
+
+                    <progress class="update-progress" id="updateProgress" max="1" value="0" hidden></progress>
+                    <p class="auth-error" id="updateError" hidden></p>
+
+                    <div class="modal-actions">
+                        <button type="button" class="modal-btn modal-btn-cancel" id="updateCancel">Cancel</button>
+                        <button type="button" class="modal-btn modal-btn-upload" id="updateConfirm">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Toast -->
         <div class="toast" id="toast"></div>
 
         <section class="seo-footer">
             <h2>Why Tempfile?</h2>
             <p><strong>Tempfile</strong> is built with a simple motive: to provide a clean, secure, and minimal way to share files temporarily. We share so many documents, images, and videos every day that only need to be accessed for a short time. Keeping them indefinitely wastes storage and increases privacy risks.</p>
-            <p>By automatically expiring uploads after a specified duration—from a single day up to one week—Tempfile ensures your digital footprint remains small. There are no accounts to create and no tracking involved. It's just fast, ephemeral file sharing designed for the modern web.</p>
+            <p>By automatically expiring uploads after a specified duration—from a single day up to one week—Tempfile ensures your digital footprint remains small. Use it without an account for browser-local history, or sign in to keep your files available across devices. It's fast, ephemeral file sharing designed for the modern web.</p>
             
             <div style="margin-top: 30px; font-size: 0.85rem; display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap;">
                 <a href="/about.html" style="color: #666; text-decoration: none;">About</a>
@@ -1232,8 +1790,33 @@
     </svg>
 
     <script src="https://unpkg.com/roughjs@4.5.2/bundled/rough.js"></script>
+    <script src="./pico-api.js"></script>
 
     <script>
+        // ========== APP STATE ==========
+        const AppState = {
+            mode: 'anonymous',
+            user: null,
+            orgId: null,
+            media: [],
+            mediaLoaded: false,
+            loadingAccount: false,
+            accountError: '',
+            nextOffset: null,
+        };
+        if (window.TempfilePico && window.TempfilePico.isLoggedIn()) {
+            AppState.mode = 'checking';
+            AppState.user = window.TempfilePico.getUser();
+        }
+
+        function isAccountMode() {
+            return AppState.mode === 'account';
+        }
+
+        function isCheckingMode() {
+            return AppState.mode === 'checking';
+        }
+
         // ========== COLOR PALETTE ==========
         const COLORS = [
             '#ff6b6b', // coral
@@ -1688,10 +2271,37 @@
             }
         }
 
+        function picoMediaToHistoryItem(media) {
+            const createdAt = Date.parse(media.createdAt);
+            const expiresAt = media.expiresAt ? Date.parse(media.expiresAt) : 0;
+            return {
+                source: 'pico',
+                mediaId: media.id,
+                name: media.name,
+                url: media.url,
+                size: media.size,
+                contentType: media.contentType,
+                disposition: media.disposition || 'auto',
+                uploadedAt: Number.isFinite(createdAt) ? createdAt : Date.now(),
+                expiresAt: Number.isFinite(expiresAt) ? expiresAt : 0,
+            };
+        }
+
+        function getActiveUploads() {
+            if (isCheckingMode()) return [];
+            if (isAccountMode()) {
+                return AppState.media
+                    .filter((media) => media.status === 'ready')
+                    .filter((media) => !media.expiresAt || Date.parse(media.expiresAt) > Date.now())
+                    .map(picoMediaToHistoryItem);
+            }
+            return getUploadHistory().map((item) => ({ ...item, source: 'local' }));
+        }
+
         function isUploadExpired(itemOrUrl) {
             const item =
                 typeof itemOrUrl === 'string'
-                    ? getUploadHistory().find((u) => u.url === itemOrUrl)
+                    ? getActiveUploads().find((u) => u.url === itemOrUrl)
                     : itemOrUrl;
             if (!item?.url) return true;
             return Boolean(item.expiresAt && item.expiresAt < Date.now());
@@ -1744,8 +2354,40 @@
             }
 
             function pruneExpiredUploadPins() {
-                const next = load().filter((p) => p.type !== 'upload' || !isUploadExpired(p.id));
-                if (next.length !== load().length) save(next);
+                if (isCheckingMode()) return;
+                const pins = load();
+                let next;
+
+                if (isAccountMode()) {
+                    if (!AppState.mediaLoaded) return;
+                    const knownMedia = new Map(
+                        AppState.media
+                            .filter((media) => media.url)
+                            .map((media) => [media.url, media])
+                    );
+                    // Keep pins for media that may live on a not-yet-loaded page.
+                    next = pins.filter((p) => {
+                        if (p.type !== 'upload') return true;
+                        const media = knownMedia.get(p.id);
+                        if (!media) return true;
+                        if (media.status !== 'ready') return true;
+                        return !(media.expiresAt && Date.parse(media.expiresAt) < Date.now());
+                    });
+                } else {
+                    const localUploads = new Map(
+                        getUploadHistory().map((upload) => [upload.url, upload])
+                    );
+                    // Keep pins that belong to the account library; they are hidden
+                    // while local mode is active but should survive sign-out.
+                    next = pins.filter((p) => {
+                        if (p.type !== 'upload') return true;
+                        const upload = localUploads.get(p.id);
+                        if (!upload) return true;
+                        return !isUploadExpired(upload);
+                    });
+                }
+
+                if (next.length !== pins.length) save(next);
             }
 
             function toggle(type, id) {
@@ -1899,13 +2541,16 @@
         function openSettingsModal() {
             const modal = document.getElementById('settingsModal');
             modal.classList.add('active');
+            updateUploadModeUI();
             drawModalBorder(modal);
         }
 
         function showSettingsModal(file) {
             pendingFile = file;
             pendingFolder = null;
-            document.getElementById('settingsModalTitle').textContent = 'Upload Settings';
+            document.getElementById('settingsModalTitle').textContent = isAccountMode()
+                ? 'Upload to your account'
+                : 'Upload Settings';
             document.getElementById('settingNameLabel').textContent = 'Rename file';
             document.getElementById('modalFilename').textContent = file.name;
             document.getElementById('settingFilename').value = file.name;
@@ -1918,13 +2563,147 @@
             pendingFile = null;
             pendingFolder = { items, defaultName };
             const count = items.length;
-            document.getElementById('settingsModalTitle').textContent = options.title || 'Upload Folder';
+            document.getElementById('settingsModalTitle').textContent = options.title ||
+                (isAccountMode() ? 'Upload folder to your account' : 'Upload Folder');
             document.getElementById('settingNameLabel').textContent = 'Folder name';
             document.getElementById('modalFilename').textContent =
                 `${count === 1 ? '1 file' : count + ' files'} · files keep their names inside`;
             document.getElementById('settingFilename').value = defaultName;
             resetModalOptions();
             openSettingsModal();
+        }
+
+        function updateUploadModeUI() {
+            const account = isAccountMode();
+            const dispositionRow = document.getElementById('dispositionRow');
+            const hint = document.getElementById('uploadModeHint');
+            const uploadLabel = document.getElementById('uploadCardLabel');
+            const uploadSublabel = document.getElementById('uploadCardSublabel');
+            const folderLabel = document.getElementById('folderUploadCardLabel');
+            const folderSublabel = document.getElementById('folderUploadCardSublabel');
+
+            if (dispositionRow) dispositionRow.hidden = false;
+            if (hint) {
+                hint.textContent = account
+                    ? 'Saved to your account. The link setting controls whether the file opens or downloads.'
+                    : 'Saved in this browser only. Sign in to keep files across devices.';
+            }
+            if (uploadLabel) uploadLabel.textContent = account ? 'Upload to Account' : 'Upload File';
+            if (uploadSublabel) {
+                uploadSublabel.textContent = account
+                    ? 'stored in your account'
+                    : 'drag & drop or paste';
+            }
+            if (folderLabel) folderLabel.textContent = 'Upload Folder';
+            if (folderSublabel) {
+                folderSublabel.textContent = account
+                    ? 'saved to your account'
+                    : 'folder name becomes the prefix';
+            }
+        }
+
+        function updateLoadMore() {
+            const row = document.getElementById('loadMoreRow');
+            const button = document.getElementById('loadMoreBtn');
+            if (!row || !button) return;
+            const visible = isAccountMode() && AppState.nextOffset !== null && !AppState.loadingAccount;
+            row.hidden = !visible;
+            button.disabled = AppState.loadingAccount;
+        }
+
+        function updateModeUI() {
+            const note = document.getElementById('modeNote');
+            if (note) {
+                note.replaceChildren();
+                if (isCheckingMode()) {
+                    note.textContent = 'Restoring your session…';
+                } else if (isAccountMode()) {
+                    const strong = document.createElement('strong');
+                    strong.textContent = 'Account mode';
+                    note.append(strong, ' — files are saved to your account and synced across devices. Local files from this browser stay saved and return when you sign out.');
+                } else {
+                    const strong = document.createElement('strong');
+                    strong.textContent = 'Local mode';
+                    const link = document.createElement('button');
+                    link.type = 'button';
+                    link.className = 'mode-note-link';
+                    link.textContent = 'Sign in';
+                    link.addEventListener('click', () => AuthUI.open('signin'));
+                    note.append(strong, ' — files are saved in this browser only. ', link, ' to keep them across devices.');
+                }
+            }
+            updateUploadModeUI();
+            updateLoadMore();
+        }
+
+        async function loadAccountMedia({ append = false } = {}) {
+            if (!isAccountMode() || !window.TempfilePico) return;
+
+            AppState.loadingAccount = true;
+            AppState.accountError = '';
+            if (!append) {
+                AppState.media = [];
+                AppState.mediaLoaded = false;
+                AppState.nextOffset = null;
+            }
+            updateModeUI();
+            renderActivityCards();
+
+            try {
+                const org = await TempfilePico.ensureOrg();
+                AppState.orgId = org?.id || null;
+                if (!AppState.orgId) throw new Error('Could not create your account workspace');
+
+                const page = await TempfilePico.listMedia(AppState.orgId, {
+                    limit: 100,
+                    offset: append ? (AppState.nextOffset ?? AppState.media.length) : 0,
+                });
+                const items = Array.isArray(page?.items) ? page.items : [];
+                AppState.media = append ? [...AppState.media, ...items] : items;
+                AppState.nextOffset = page?.nextOffset ?? null;
+                AppState.mediaLoaded = true;
+            } catch (err) {
+                AppState.accountError = err?.message || 'Could not load your files';
+                if (err?.status === 401) {
+                    exitAccountMode();
+                    showToast('Session expired — sign in again', 3500);
+                    return;
+                }
+            } finally {
+                AppState.loadingAccount = false;
+                updateModeUI();
+                renderActivityCards();
+            }
+        }
+
+        async function enterAccountMode(user) {
+            AppState.mode = 'account';
+            AppState.user = user || (window.TempfilePico ? TempfilePico.getUser() : null);
+            AppState.orgId = null;
+            AppState.media = [];
+            AppState.mediaLoaded = false;
+            AppState.loadingAccount = false;
+            AppState.accountError = '';
+            AppState.nextOffset = null;
+            AuthUI.renderAccountArea();
+            updateModeUI();
+            renderActivityCards();
+            await loadAccountMedia();
+        }
+
+        function exitAccountMode() {
+            if (window.TempfilePico) TempfilePico.clearSession();
+            AppState.mode = 'anonymous';
+            AppState.user = null;
+            AppState.orgId = null;
+            AppState.media = [];
+            AppState.mediaLoaded = false;
+            AppState.loadingAccount = false;
+            AppState.accountError = '';
+            AppState.nextOffset = null;
+            AuthUI.renderAccountArea();
+            updateModeUI();
+            renderActivityCards();
         }
 
         function closeSettingsModal() {
@@ -2319,15 +3098,18 @@
             const ext = basename.includes('.') ? basename.split('.').pop().toLowerCase() : '';
             const iconType = getIconType(ext);
             const cidx = colorIndexForFilename(item.name);
+            const source = item.source || 'local';
 
             const wrapper = document.createElement('div');
             wrapper.className = 'card-wrapper card-restored activity-card';
             wrapper.dataset.colorIndex = cidx;
             wrapper.dataset.sortTime = String(item.uploadedAt || 0);
             wrapper.dataset.size = String(item.size || 0);
+            wrapper.dataset.source = source;
 
-            const isExpired = item.expiresAt && item.expiresAt < Date.now();
-            const { text: ttlText, cls: ttlCls } = fmtTtl(item.expiresAt || 0);
+            const hasExpiry = Boolean(item.expiresAt);
+            const isExpired = hasExpiry && item.expiresAt < Date.now();
+            const ttl = hasExpiry ? fmtTtl(item.expiresAt) : { text: 'Permanent', cls: 'ttl-permanent' };
 
             const isImage = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp'].includes(ext);
             const isText = ['txt', 'html', 'css', 'js', 'json', 'md'].includes(ext);
@@ -2342,14 +3124,21 @@
             }
 
             wrapper.innerHTML = `
+                <button type="button" class="card-remove-btn" title="Delete file" aria-label="Delete file">×</button>
                 <svg class="card-shadow-svg"></svg>
                 <div class="card-body"${isExpired ? ' style="opacity:0.5;"' : ''}>
                     <svg class="card-border-svg" data-style="solid"></svg>
-                    <span class="ttl-badge ${ttlCls}" data-expires="${item.expiresAt || 0}">${ttlText}</span>
+                    <span class="ttl-badge ${ttl.cls}"${hasExpiry ? ` data-expires="${item.expiresAt}"` : ''}>${ttl.text}</span>
                     <div class="file-preview">
                         ${previewHtml}
                         <span class="file-type-label">${ext}</span>
                         <span class="file-name-label" title="${escapeHtml(item.name)}">${escapeHtml(label)}</span>
+                        ${source === 'pico' ? `
+                            <div class="card-file-actions">
+                                ${hasExpiry ? '<button type="button" class="card-action-link" data-action="extend">Extend</button>' : ''}
+                                <button type="button" class="card-action-link" data-action="update">Update</button>
+                            </div>
+                        ` : ''}
                     </div>
                     <button class="copy-button" onclick="event.stopPropagation(); copyToClipboard('${item.url}', this)"${isExpired ? ' disabled style="opacity:0.5;"' : ''}>
                         <svg class="btn-bg-svg"></svg>
@@ -2358,10 +3147,26 @@
                 </div>
             `;
 
+            wrapper.querySelector('.card-remove-btn').addEventListener('click', async (e) => {
+                e.stopPropagation();
+                await deleteUploadItem(item);
+            });
+
+            if (source === 'pico') {
+                wrapper.querySelector('[data-action="extend"]')?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openExtendModal(item);
+                });
+                wrapper.querySelector('[data-action="update"]')?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openUpdateModal(item);
+                });
+            }
+
             if (!isExpired) {
                 wrapper.dataset.url = item.url;
                 wrapper.addEventListener('click', (e) => {
-                    if (e.target.closest('.copy-button, .card-pin-btn')) return;
+                    if (e.target.closest('.copy-button, .card-pin-btn, .card-remove-btn, .card-file-actions')) return;
                     window.open(item.url, '_blank');
                 });
                 attachCardPinButton(wrapper, 'upload', item.url);
@@ -2373,6 +3178,403 @@
 
             return wrapper;
         }
+
+        async function deleteUploadItem(item) {
+            const source = item.source || 'local';
+            const ok = await ConfirmDialog.showConfirm({
+                title: 'Delete file?',
+                message: source === 'pico'
+                    ? 'This removes the file from your account and storage.'
+                    : 'This removes the file from storage and this browser.',
+                fileName: item.name,
+            });
+            if (!ok) return;
+
+            try {
+                if (source === 'pico') {
+                    if (!AppState.orgId) throw new Error('Your account is still loading');
+                    try {
+                        await TempfilePico.deleteMedia(AppState.orgId, item.mediaId);
+                    } catch (err) {
+                        if (!err || err.status !== 404) throw err;
+                    }
+                    await loadAccountMedia();
+                } else {
+                    const response = await fetch(`${API_URL}/delete-file`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ publicUrl: item.url, secretToken }),
+                    });
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok) throw new Error(data.error || 'Delete failed');
+
+                    const uploads = getUploadHistory().filter((upload) => upload.url !== item.url);
+                    localStorage.setItem(HISTORY_KEY, JSON.stringify(uploads));
+                    CardPins.removePin('upload', item.url);
+                    renderActivityCards();
+                }
+                showToast('File deleted');
+            } catch (err) {
+                showToast('Delete failed: ' + (err?.message || 'Unknown error'), 3500);
+            }
+        }
+
+        // ========== SIGNED-IN FILE ACTIONS ==========
+        const EXTEND_STOPS = [
+            { ms: 15 * 60 * 1000, label: '15 minutes', short: '15m' },
+            { ms: 45 * 60 * 1000, label: '45 minutes', short: '45m' },
+            { ms: 60 * 60 * 1000, label: '1 hour', short: '1h' },
+            { ms: 5 * 60 * 60 * 1000, label: '5 hours', short: '5h' },
+            { ms: 12 * 60 * 60 * 1000, label: '12 hours', short: '12h' },
+            { ms: 24 * 60 * 60 * 1000, label: '1 day', short: '1d' },
+            { ms: 3 * 24 * 60 * 60 * 1000, label: '3 days', short: '3d' },
+            { ms: 7 * 24 * 60 * 60 * 1000, label: '1 week', short: '1w' },
+            { ms: 14 * 24 * 60 * 60 * 1000, label: '2 weeks', short: '2w' },
+            { ms: 21 * 24 * 60 * 60 * 1000, label: '3 weeks', short: '3w' },
+        ];
+        const DEFAULT_EXTEND_INDEX = 5;
+
+        let pendingExtendItem = null;
+        let pendingUpdateItem = null;
+        let updateDisplayValue = 'auto';
+
+        function findAppMedia(mediaId) {
+            return AppState.media.find((media) => media.id === mediaId) || null;
+        }
+
+        function replaceAppMedia(media) {
+            if (!media?.id) return;
+            const index = AppState.media.findIndex((item) => item.id === media.id);
+            if (index >= 0) AppState.media[index] = media;
+            else AppState.media.unshift(media);
+        }
+
+        function formatDateTime(ms) {
+            if (!ms) return 'Permanent';
+            return new Date(ms).toLocaleString(undefined, {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+            });
+        }
+
+        function extendBaseMs(media) {
+            const current = media?.expiresAt ? Date.parse(media.expiresAt) : 0;
+            return Math.max(Number.isFinite(current) ? current : 0, Date.now());
+        }
+
+        function selectedExtendStop() {
+            const slider = document.getElementById('extendSlider');
+            return EXTEND_STOPS[parseInt(slider.value, 10)] || EXTEND_STOPS[DEFAULT_EXTEND_INDEX];
+        }
+
+        function renderExtendTicks() {
+            const ticks = document.getElementById('extendTicks');
+            ticks.innerHTML = EXTEND_STOPS.map((stop) => `<span>${stop.short}</span>`).join('');
+        }
+
+        function updateExtendPreview() {
+            const item = pendingExtendItem;
+            const media = item ? findAppMedia(item.mediaId) : null;
+            if (!media) return;
+            const stop = selectedExtendStop();
+            const newExpiry = extendBaseMs(media) + stop.ms;
+            document.getElementById('extendSlider').setAttribute('aria-valuetext', stop.label);
+            document.getElementById('extendValue').textContent = `+${stop.label}`;
+            document.getElementById('extendPreview').innerHTML =
+                `New expiry: <strong>${escapeHtml(formatDateTime(newExpiry))}</strong>`;
+        }
+
+        function openExtendModal(item) {
+            const media = findAppMedia(item.mediaId);
+            if (!media || !AppState.orgId) {
+                showToast('File is not available yet');
+                return;
+            }
+            if (!media.expiresAt) {
+                showToast('Permanent files have no expiry to extend');
+                return;
+            }
+
+            pendingExtendItem = item;
+            document.getElementById('extendFilename').textContent = media.name;
+            document.getElementById('extendCurrent').textContent =
+                `Current expiry: ${formatDateTime(Date.parse(media.expiresAt))}`;
+            const slider = document.getElementById('extendSlider');
+            slider.max = String(EXTEND_STOPS.length - 1);
+            slider.value = String(DEFAULT_EXTEND_INDEX);
+            renderExtendTicks();
+            const error = document.getElementById('extendError');
+            error.hidden = true;
+            error.textContent = '';
+            updateExtendPreview();
+
+            const modal = document.getElementById('extendModal');
+            modal.classList.add('active');
+            const content = modal.querySelector('.modal-content');
+            if (content) content.scrollTop = 0;
+            requestAnimationFrame(() => updateModalScrollState(modal));
+            drawModalBorder(modal);
+        }
+
+        function closeExtendModal() {
+            pendingExtendItem = null;
+            document.getElementById('extendModal').classList.remove('active');
+        }
+
+        async function confirmExtend() {
+            const item = pendingExtendItem;
+            if (!item || !AppState.orgId) return;
+            const media = findAppMedia(item.mediaId);
+            if (!media) {
+                showToast('File is no longer available');
+                closeExtendModal();
+                return;
+            }
+
+            const stop = selectedExtendStop();
+            const expiresAt = new Date(extendBaseMs(media) + stop.ms).toISOString();
+            const button = document.getElementById('extendConfirm');
+            const error = document.getElementById('extendError');
+            error.hidden = true;
+            button.disabled = true;
+            button.textContent = 'Extending…';
+
+            try {
+                const updated = await TempfilePico.updateMedia(AppState.orgId, media.id, { expiresAt });
+                replaceAppMedia(updated);
+                closeExtendModal();
+                renderActivityCards();
+                showToast(`Expiry extended by ${stop.label}`);
+            } catch (err) {
+                if (err?.status === 404) {
+                    closeExtendModal();
+                    await loadAccountMedia();
+                    showToast('This file has already expired and was removed', 3500);
+                } else {
+                    error.textContent = err?.message || 'Could not extend this file';
+                    error.hidden = false;
+                }
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Extend';
+            }
+        }
+
+        function setUpdateDisplayOption(value) {
+            updateDisplayValue = value || 'auto';
+            document.querySelectorAll('#updateDisplayOptions .display-option').forEach((button) => {
+                button.classList.toggle('active', button.dataset.display === updateDisplayValue);
+            });
+        }
+
+        function openUpdateModal(item) {
+            const media = findAppMedia(item.mediaId);
+            if (!media || !AppState.orgId) {
+                showToast('File is not available yet');
+                return;
+            }
+
+            pendingUpdateItem = item;
+            document.getElementById('updateFilename').textContent = media.name;
+            document.getElementById('updateName').value = media.name;
+            setUpdateDisplayOption(media.disposition || 'auto');
+            const fileInput = document.getElementById('updateFileInput');
+            fileInput.value = '';
+            document.getElementById('updateFileName').textContent = 'Leave empty to keep the current file.';
+            document.getElementById('updateProgress').hidden = true;
+            document.getElementById('updateProgress').value = 0;
+            const error = document.getElementById('updateError');
+            error.hidden = true;
+            error.textContent = '';
+            const confirm = document.getElementById('updateConfirm');
+            confirm.disabled = false;
+            confirm.textContent = 'Save';
+
+            const modal = document.getElementById('updateModal');
+            modal.classList.add('active');
+            const content = modal.querySelector('.modal-content');
+            if (content) content.scrollTop = 0;
+            requestAnimationFrame(() => updateModalScrollState(modal));
+            drawModalBorder(modal);
+        }
+
+        function closeUpdateModal() {
+            pendingUpdateItem = null;
+            document.getElementById('updateModal').classList.remove('active');
+            document.getElementById('updateFileInput').value = '';
+            document.getElementById('updateProgress').hidden = true;
+        }
+
+        async function confirmUpdate() {
+            const item = pendingUpdateItem;
+            if (!item || !AppState.orgId) return;
+            const media = findAppMedia(item.mediaId);
+            if (!media) {
+                showToast('File is no longer available');
+                closeUpdateModal();
+                return;
+            }
+
+            const error = document.getElementById('updateError');
+            const confirm = document.getElementById('updateConfirm');
+            const progress = document.getElementById('updateProgress');
+            const replacement = document.getElementById('updateFileInput').files[0] || null;
+            const newName = document.getElementById('updateName').value.trim();
+            const newDisposition = updateDisplayValue || 'auto';
+
+            error.hidden = true;
+            error.textContent = '';
+
+            if (!newName) {
+                error.textContent = 'File name is required';
+                error.hidden = false;
+                return;
+            }
+            if (replacement && replacement.size <= 0) {
+                error.textContent = 'The replacement file is empty';
+                error.hidden = false;
+                return;
+            }
+            if (replacement && replacement.size > MAX_ACCOUNT_UPLOAD_BYTES) {
+                error.textContent = 'Replacement files must be at most 1 GiB';
+                error.hidden = false;
+                return;
+            }
+
+            const nameChanged = newName !== media.name;
+            const dispositionChanged = newDisposition !== (media.disposition || 'auto');
+            if (!replacement && !nameChanged && !dispositionChanged) {
+                closeUpdateModal();
+                return;
+            }
+
+            confirm.disabled = true;
+            confirm.textContent = replacement ? 'Uploading…' : 'Saving…';
+
+            let completed = media;
+            try {
+                if (replacement) {
+                    const started = await TempfilePico.startMediaUpload(AppState.orgId, media.id, {
+                        contentType: replacement.type || 'application/octet-stream',
+                        size: replacement.size,
+                    });
+                    if (!started?.upload?.url) {
+                        throw new Error('Could not prepare the replacement upload');
+                    }
+
+                    progress.hidden = false;
+                    progress.value = 0;
+                    await putFileWithProgress(
+                        replacement,
+                        started.upload.url,
+                        started.upload.headers,
+                        (fraction) => {
+                            progress.value = Math.max(0, Math.min(1, fraction));
+                        }
+                    );
+                    progress.value = 0.95;
+
+                    try {
+                        completed = await TempfilePico.completeMedia(AppState.orgId, media.id);
+                    } catch (err) {
+                        if (err?.status !== 409) throw err;
+                        await new Promise((resolve) => setTimeout(resolve, 1200));
+                        completed = await TempfilePico.completeMedia(AppState.orgId, media.id);
+                    }
+                }
+
+                const patch = {};
+                if (nameChanged) patch.name = truncateUtf8(newName, 120);
+                if (dispositionChanged) patch.disposition = newDisposition;
+                if (replacement) {
+                    patch.tags = mediaTagsFor(replacement, replacement.name);
+                }
+
+                if (Object.keys(patch).length > 0) {
+                    completed = await TempfilePico.updateMedia(AppState.orgId, media.id, patch);
+                }
+
+                replaceAppMedia(completed);
+                closeUpdateModal();
+                renderActivityCards();
+                showToast(replacement ? 'File replaced' : 'File updated');
+            } catch (err) {
+                if (completed?.id) {
+                    replaceAppMedia(completed);
+                    renderActivityCards();
+                }
+
+                if (err?.status === 404) {
+                    closeUpdateModal();
+                    await loadAccountMedia();
+                    showToast('This file has already expired and was removed', 3500);
+                } else {
+                    error.textContent = err?.message || 'Could not update this file';
+                    error.hidden = false;
+                    progress.hidden = true;
+                }
+            } finally {
+                confirm.disabled = false;
+                confirm.textContent = 'Save';
+                progress.hidden = true;
+            }
+        }
+
+        function updateModalScrollState(modal) {
+            if (!modal) return;
+            const content = modal.querySelector('.modal-content');
+            if (!content) return;
+            content.classList.toggle(
+                'is-scrollable',
+                content.scrollHeight > content.clientHeight + 1
+            );
+            if (modal.classList.contains('active')) drawModalBorder(modal);
+        }
+
+        function syncOpenModalScroll() {
+            document.querySelectorAll('.modal-overlay.active').forEach(updateModalScrollState);
+        }
+
+        window.addEventListener('resize', syncOpenModalScroll);
+
+        function initSignedInFileActions() {
+            document.getElementById('extendSlider').addEventListener('input', updateExtendPreview);
+            document.getElementById('extendCancel').addEventListener('click', closeExtendModal);
+            document.getElementById('extendConfirm').addEventListener('click', confirmExtend);
+            document.getElementById('extendModal').addEventListener('click', (event) => {
+                if (event.target === event.currentTarget) closeExtendModal();
+            });
+
+            document.getElementById('updateCancel').addEventListener('click', closeUpdateModal);
+            document.getElementById('updateConfirm').addEventListener('click', confirmUpdate);
+            document.getElementById('updateModal').addEventListener('click', (event) => {
+                if (event.target === event.currentTarget) closeUpdateModal();
+            });
+            document.querySelectorAll('#updateDisplayOptions .display-option').forEach((button) => {
+                button.addEventListener('click', () => setUpdateDisplayOption(button.dataset.display));
+            });
+            document.getElementById('updateFileInput').addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                const label = document.getElementById('updateFileName');
+                if (!file) {
+                    label.textContent = 'Leave empty to keep the current file.';
+                    return;
+                }
+                label.textContent = `Will replace with ${file.name} (${fmtSize(file.size)})`;
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key !== 'Escape') return;
+                if (document.getElementById('extendModal').classList.contains('active')) {
+                    closeExtendModal();
+                }
+                if (document.getElementById('updateModal').classList.contains('active')) {
+                    closeUpdateModal();
+                }
+            });
+        }
+
+        initSignedInFileActions();
 
         function reorderActivityCards() {
             const grid = document.getElementById('cardGrid');
@@ -2553,7 +3755,7 @@
                 }
             }
 
-            getUploadHistory().forEach((u) => {
+            getActiveUploads().forEach((u) => {
                 visitItem(u.name, {
                     kind: 'upload',
                     data: u,
@@ -2888,6 +4090,10 @@
 
         CommandPalette.init();
 
+        document.getElementById('loadMoreBtn').addEventListener('click', () => {
+            loadAccountMedia({ append: true });
+        });
+
         // Upload button
         document.getElementById('modalUpload').addEventListener('click', () => {
             const settings = getModalSettings();
@@ -3143,12 +4349,184 @@
             return { handleDrop, buildPastedItems };
         })();
 
+        // ========== ACCOUNT MEDIA HELPERS ==========
+        const MAX_ACCOUNT_UPLOAD_BYTES = 1 * 1024 * 1024 * 1024;
+        const MAX_LOCAL_UPLOAD_BYTES = 1.5 * 1024 * 1024 * 1024;
+
+        function maxUploadBytes() {
+            return isAccountMode() ? MAX_ACCOUNT_UPLOAD_BYTES : MAX_LOCAL_UPLOAD_BYTES;
+        }
+
+        function mediaKindFor(file, ext) {
+            const type = String(file?.type || '').toLowerCase();
+            if (type.startsWith('image/')) return 'image';
+            if (type.startsWith('video/')) return 'video';
+            if (type.startsWith('audio/')) return 'audio';
+            if (type.startsWith('text/')) return 'text';
+            if (['txt', 'md', 'json', 'html', 'css', 'js', 'csv', 'xml', 'yaml', 'yml'].includes(ext)) return 'text';
+            if (['zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'xz'].includes(ext)) return 'archive';
+            return 'other';
+        }
+
+        function mediaTagsFor(file, filename) {
+            const basename = filename.split('/').pop() || filename;
+            const ext = basename.includes('.') ? basename.split('.').pop().toLowerCase() : '';
+            const safeExt = ext.replace(/[^a-z0-9.]+/g, '').slice(0, 32) || 'file';
+            return [safeExt, mediaKindFor(file, safeExt), 'tempfile'];
+        }
+
+        function truncateUtf8(value, maxBytes) {
+            const text = String(value || '');
+            const encoder = new TextEncoder();
+            if (encoder.encode(text).length <= maxBytes) return text;
+
+            const dot = text.lastIndexOf('.');
+            const ext = dot > 0 ? text.slice(dot) : '';
+            const base = dot > 0 ? text.slice(0, dot) : text;
+            let used = encoder.encode(ext).length;
+            let out = '';
+            for (const char of base) {
+                const size = encoder.encode(char).length;
+                if (used + size > maxBytes) break;
+                out += char;
+                used += size;
+            }
+            return out + ext;
+        }
+
+        function putFileWithProgress(file, url, headers, onProgress) {
+            return new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                xhr.open('PUT', url);
+
+                Object.entries(headers || {}).forEach(([key, value]) => {
+                    try {
+                        xhr.setRequestHeader(key, value);
+                    } catch (_) {
+                        // Browsers ignore forbidden headers such as Content-Length.
+                    }
+                });
+
+                xhr.upload.addEventListener('progress', (event) => {
+                    if (event.lengthComputable && onProgress) {
+                        onProgress(event.loaded / event.total);
+                    }
+                });
+
+                xhr.onload = () => {
+                    if (xhr.status >= 200 && xhr.status < 300) resolve();
+                    else reject(new Error(`Upload failed (${xhr.status})`));
+                };
+                xhr.onerror = () => reject(new Error('Network error during upload'));
+                xhr.send(file);
+            });
+        }
+
+        async function uploadFileToTempfile(file, options) {
+            const params = new URLSearchParams({
+                filename: options.filename,
+                cacheDuration: String(options.cacheDuration),
+                contentLength: String(file.size),
+                secretToken,
+            });
+            if (file.type) params.append('contentType', file.type);
+            if (options.disposition) params.append('contentDisposition', options.disposition);
+
+            const apiRes = await fetch(`${API_URL}/temp-file-url?${params}`);
+            const data = await apiRes.json();
+            if (!apiRes.ok) throw new Error(data.error || 'Could not prepare upload');
+
+            await putFileWithProgress(file, data.uploadUrl, data.requiredHeaders, options.onProgress);
+            options.onProgress?.(1);
+
+            if (data.publicUrl) {
+                await fetch(`${API_URL}/upload-complete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ publicUrl: data.publicUrl, secretToken }),
+                });
+            }
+
+            const finalUrl = data.publicUrl ||
+                (new URL(data.uploadUrl).origin + new URL(data.uploadUrl).pathname);
+            return {
+                source: 'local',
+                url: finalUrl,
+                expiresAt: Date.now() + options.cacheDuration * 1000,
+            };
+        }
+
+        async function uploadFileToPico(file, options) {
+            if (!AppState.orgId) throw new Error('Your account is still loading');
+
+            const mediaName = truncateUtf8(options.filename, 120);
+            const contentType = file.type || 'application/octet-stream';
+            const expiresAt = new Date(Date.now() + options.cacheDuration * 1000).toISOString();
+            const disposition = options.disposition || 'auto';
+            let created = null;
+
+            try {
+                created = await TempfilePico.createMedia(AppState.orgId, {
+                    name: mediaName,
+                    contentType,
+                    size: file.size,
+                    expiresAt,
+                    disposition,
+                    tags: mediaTagsFor(file, mediaName),
+                });
+
+                if (!created?.media?.id || !created?.upload?.url) {
+                    throw new Error('Could not prepare upload');
+                }
+
+                await putFileWithProgress(
+                    file,
+                    created.upload.url,
+                    created.upload.headers,
+                    options.onProgress
+                );
+                options.onProgress?.(1);
+
+                let completed;
+                try {
+                    completed = await TempfilePico.completeMedia(AppState.orgId, created.media.id);
+                } catch (err) {
+                    if (err?.status !== 409) throw err;
+                    await new Promise((resolve) => setTimeout(resolve, 1200));
+                    completed = await TempfilePico.completeMedia(AppState.orgId, created.media.id);
+                }
+
+                if (!completed?.url) throw new Error('Upload completed but no public URL was returned');
+                return { source: 'pico', media: completed };
+            } catch (err) {
+                if (created?.media?.id) {
+                    try {
+                        await TempfilePico.deleteMedia(AppState.orgId, created.media.id);
+                    } catch (_) {
+                        // The cleanup job will remove an abandoned pending upload.
+                    }
+                }
+                throw err;
+            }
+        }
+
         // ========== UPLOAD FILE ==========
         async function uploadFile(file, settings = {}) {
             const cacheDuration = settings.cacheDuration ?? UPLOAD_CONFIG.DEFAULT_TTL_SECONDS;
             const disposition = settings.disposition ?? 'inline';
             const filename = settings.filename || file.name;
             const fileSize = fmtSize(file.size);
+            const account = isAccountMode();
+
+            if (file.size > maxUploadBytes()) {
+                const limit = account ? '1 GiB' : '1.5 GiB';
+                showToast(`That file is too large — the limit is ${limit}`, 3500);
+                return;
+            }
+            if (account && !AppState.orgId) {
+                showToast('Your account is still loading — try again in a moment', 3000);
+                return;
+            }
 
             const grid = document.getElementById('cardGrid');
             const fileParts = splitFilePath(filename);
@@ -3170,7 +4548,7 @@
             const isImage = ['jpg','jpeg','png','gif','svg','webp'].includes(ext);
             const isText = ['txt','html','css','js','json','md'].includes(ext);
             let previewHtml = '';
-            
+
             if (isImage) {
                 previewHtml = `<img src="${URL.createObjectURL(file)}" style="width: 80px; height: 80px; object-fit: contain; margin-bottom: 4px;" />`;
             } else if (isText) {
@@ -3229,149 +4607,62 @@
             const progressLabel = wrapper.querySelector('.progress-label');
             drawProgress(progressSvg, 0, color);
 
+            const onProgress = (fraction) => {
+                const displayPct = 0.1 + Math.min(Math.max(fraction, 0), 1) * 0.8;
+                drawProgress(progressSvg, displayPct, color);
+                progressLabel.textContent = Math.round(displayPct * 100) + '%';
+            };
+
+            progressLabel.textContent = 'Preparing…';
+            drawProgress(progressSvg, 0.05, color);
+
             try {
-                // 1. Get presigned upload URL
-                const params = new URLSearchParams({
-                    filename,
-                    cacheDuration: cacheDuration.toString(),
-                    contentLength: file.size.toString(),
-                    secretToken,
-                });
-                if (file.type) params.append('contentType', file.type);
-                if (disposition) params.append('contentDisposition', disposition);
+                const result = account
+                    ? await uploadFileToPico(file, {
+                        filename,
+                        cacheDuration,
+                        disposition: disposition || 'auto',
+                        onProgress,
+                    })
+                    : await uploadFileToTempfile(file, { filename, cacheDuration, disposition, onProgress });
 
-                // Update progress: preparing
-                progressLabel.textContent = 'Preparing…';
-                drawProgress(progressSvg, 0.05, color);
-
-                const apiRes = await fetch(`${API_URL}/temp-file-url?${params}`);
-                const data = await apiRes.json();
-                if (!apiRes.ok) throw new Error(data.error || 'Could not prepare upload');
-
-                // 2. PUT file to S3 using XHR for progress
-                drawProgress(progressSvg, 0.1, color);
-                progressLabel.textContent = '10%';
-
-                await new Promise((resolve, reject) => {
-                    const xhr = new XMLHttpRequest();
-                    xhr.open('PUT', data.uploadUrl);
-
-                    // Set required headers
-                    if (data.requiredHeaders) {
-                        Object.entries(data.requiredHeaders).forEach(([k, v]) => {
-                            xhr.setRequestHeader(k, v);
-                        });
-                    }
-
-                    xhr.upload.addEventListener('progress', (e) => {
-                        if (e.lengthComputable) {
-                            // Map 0-100% upload to 10-90% of progress bar
-                            const uploadPct = e.loaded / e.total;
-                            const displayPct = 0.1 + uploadPct * 0.8;
-                            drawProgress(progressSvg, displayPct, color);
-                            progressLabel.textContent = Math.round(displayPct * 100) + '%';
-                        }
-                    });
-
-                    xhr.onload = () => {
-                        if (xhr.status >= 200 && xhr.status < 300) {
-                            resolve();
-                        } else {
-                            reject(new Error('Upload to storage failed'));
-                        }
-                    };
-                    xhr.onerror = () => reject(new Error('Network error during upload'));
-                    xhr.send(file);
-                });
-
-                // 3. Notify backend that upload is complete (triggers cache purge, etc)
-                if (data.publicUrl) {
-                    await fetch(`${API_URL}/upload-complete`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ publicUrl: data.publicUrl, secretToken }),
-                    });
-                }
-
-                // 4. Determine final URL
-                const finalUrl = data.publicUrl || (new URL(data.uploadUrl).origin + new URL(data.uploadUrl).pathname);
-
-                // 5. Save to localStorage history
-                let uploads = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-                
-                // Remove existing entry with the same URL to prefer the latest
-                uploads = uploads.filter(u => u.url !== finalUrl);
-                
-                const uploadedAt = Date.now();
-                uploads.unshift({
-                    name: filename,
-                    url: finalUrl,
-                    uploadedAt,
-                    expiresAt: uploadedAt + cacheDuration * 1000,
-                    size: file.size,
-                });
-                localStorage.setItem(HISTORY_KEY, JSON.stringify(uploads.slice(0, 50)));
-
-                // Remove existing cards in the DOM with the same URL to prevent visual duplicates
-                const existingCards = Array.from(document.querySelectorAll('.activity-card')).filter(
-                    (c) => c !== wrapper && c.dataset.url === finalUrl
-                );
-                existingCards.forEach((c) => c.remove());
-
-                wrapper.classList.remove('is-uploading');
-                wrapper.dataset.sortTime = String(uploadedAt);
-                reorderActivityCards();
-                scheduleRenderActivityCards();
-
-                // 6. Update card to "success" state
                 drawProgress(progressSvg, 1, color);
                 progressLabel.textContent = 'Done!';
 
-                // Store URL on wrapper for click-to-open
-                wrapper.dataset.url = finalUrl;
-                wrapper.addEventListener('click', (e) => {
-                    if (e.target.closest('.copy-button, .card-pin-btn')) return;
-                    window.open(finalUrl, '_blank');
-                });
-                if (!wrapper.querySelector('.card-pin-btn')) {
-                    attachCardPinButton(wrapper, 'upload', finalUrl);
+                if (result.source === 'pico') {
+                    wrapper.remove();
+                    await loadAccountMedia();
+                } else {
+                    let uploads = getUploadHistory().filter((upload) => upload.url !== result.url);
+                    uploads.unshift({
+                        name: filename,
+                        url: result.url,
+                        uploadedAt: Date.now(),
+                        expiresAt: result.expiresAt,
+                        size: file.size,
+                    });
+                    localStorage.setItem(HISTORY_KEY, JSON.stringify(uploads.slice(0, 50)));
+                    wrapper.remove();
+                    renderActivityCards();
                 }
 
                 showToast('✓ File uploaded successfully!');
-
-                // Clean up progress elements after a brief moment
-                const expiresAt = Date.now() + cacheDuration * 1000;
-                setTimeout(() => {
-                    const progressContainer = wrapper.querySelector('.progress-container');
-                    if (progressContainer) progressContainer.remove();
-                    if (progressLabel) progressLabel.remove();
-
-                    // Add TTL badge
-                    const { text, cls } = fmtTtl(expiresAt);
-                    const badge = document.createElement('span');
-                    badge.className = 'ttl-badge ' + cls;
-                    badge.dataset.expires = expiresAt;
-                    badge.textContent = text;
-                    wrapper.querySelector('.card-body').appendChild(badge);
-                }, 600);
-
-                const btn = wrapper.querySelector('.copy-button');
-                btn.disabled = false;
-                btn.style.opacity = '1';
-                btn.setAttribute('onclick', `event.stopPropagation(); copyToClipboard('${finalUrl}', this)`);
-                btn.querySelector('.btn-label').textContent = 'Copy Link';
-
             } catch (err) {
                 // Show error state on the card
                 const progressContainer = wrapper.querySelector('.progress-container');
                 if (progressContainer) progressContainer.remove();
-                if (progressLabel) progressLabel.textContent = '✕ ' + err.message;
-                if (progressLabel) progressLabel.style.color = '#e74c3c';
+                if (progressLabel) {
+                    progressLabel.textContent = '✕ ' + (err?.message || 'Upload failed');
+                    progressLabel.style.color = '#e74c3c';
+                }
 
                 const btn = wrapper.querySelector('.copy-button');
-                btn.querySelector('.btn-label').textContent = 'Failed';
+                if (btn) btn.querySelector('.btn-label').textContent = 'Failed';
                 console.error('Upload error:', err);
-                if (!visibleHere) scheduleRenderActivityCards();
+                setTimeout(() => {
+                    wrapper.remove();
+                    renderActivityCards();
+                }, 4000);
             }
         }
 
@@ -3403,6 +4694,8 @@
         function updateEmptyState() {
             const grid = document.getElementById('cardGrid');
             const existing = grid.querySelector('.empty-state');
+            if (existing) existing.remove();
+
             const hasDrafts = grid.querySelectorAll('.draft-card').length > 0;
             const fileCards = Array.from(grid.children).filter(
                 (el) =>
@@ -3411,24 +4704,44 @@
                     !el.classList.contains('ad-card') &&
                     !el.classList.contains('draft-card')
             );
-            if (hasDrafts && existing) {
-                existing.remove();
-                return;
+            if (fileCards.length > 0 || hasDrafts) return;
+
+            let message = 'No files yet — upload your first one!';
+            let showRetry = false;
+
+            if (isCheckingMode()) {
+                message = 'Restoring your session…';
+            } else if (isAccountMode()) {
+                if (AppState.accountError) {
+                    message = `Couldn’t load your files — ${AppState.accountError}`;
+                    showRetry = true;
+                } else if (AppState.loadingAccount) {
+                    message = 'Loading your files…';
+                } else {
+                    message = 'No files in your account yet — upload your first one!';
+                }
             }
-            if (fileCards.length === 0 && !hasDrafts && !existing) {
-                const empty = document.createElement('div');
-                empty.className = 'empty-state';
-                empty.innerHTML = `
-                    <svg class="rough-plus"></svg>
-                    <div class="empty-state-text">No files yet — upload your first one!</div>
-                `;
-                const adCard = grid.querySelector('.ad-card');
-                if (adCard) adCard.insertAdjacentElement('afterend', empty);
-                else grid.appendChild(empty);
-                requestAnimationFrame(drawPlusSigns);
-            } else if (fileCards.length > 0 && existing) {
-                existing.remove();
+
+            const empty = document.createElement('div');
+            empty.className = 'empty-state';
+            empty.innerHTML = `
+                <svg class="rough-plus"></svg>
+                <div class="empty-state-text">${escapeHtml(message)}</div>
+            `;
+
+            if (showRetry) {
+                const retry = document.createElement('button');
+                retry.type = 'button';
+                retry.className = 'empty-retry';
+                retry.textContent = 'Retry';
+                retry.addEventListener('click', () => loadAccountMedia());
+                empty.appendChild(retry);
             }
+
+            const adCard = grid.querySelector('.ad-card');
+            if (adCard) adCard.insertAdjacentElement('afterend', empty);
+            else grid.appendChild(empty);
+            requestAnimationFrame(drawPlusSigns);
         }
         updateEmptyState();
 
@@ -3552,6 +4865,381 @@
                 showToast('Folders can’t be pasted — drag & drop them or use Upload Folder');
             }
         });
+
+        // ========== AUTH UI ==========
+        const AuthUI = (function () {
+            const modal = document.getElementById('authModal');
+            const tabs = document.getElementById('authTabs');
+            const titleEl = document.getElementById('authTitle');
+            const subtitleEl = document.getElementById('authSubtitle');
+
+            const signInForm = document.getElementById('signInForm');
+            const signInEmail = document.getElementById('signInEmail');
+            const signInPassword = document.getElementById('signInPassword');
+            const signInError = document.getElementById('signInError');
+            const signInSubmit = document.getElementById('signInSubmit');
+
+            const signUpForm = document.getElementById('signUpForm');
+            const signUpName = document.getElementById('signUpName');
+            const signUpEmail = document.getElementById('signUpEmail');
+            const signUpPassword = document.getElementById('signUpPassword');
+            const signUpError = document.getElementById('signUpError');
+            const signUpSubmit = document.getElementById('signUpSubmit');
+
+            const verifyForm = document.getElementById('verifyForm');
+            const verifyEmailLabel = document.getElementById('verifyEmailLabel');
+            const verifyCode = document.getElementById('verifyCode');
+            const verifyError = document.getElementById('verifyError');
+            const verifySubmit = document.getElementById('verifySubmit');
+            const verifyResend = document.getElementById('verifyResend');
+            const verifyBack = document.getElementById('verifyBack');
+            const verifySignIn = document.getElementById('verifySignIn');
+
+            let pending = { email: '', password: '' };
+            let resendTimer = null;
+
+            function setError(el, message) {
+                el.textContent = message || '';
+                el.hidden = !message;
+            }
+
+            function setBusy(button, busy, label) {
+                button.disabled = busy;
+                button.textContent = label;
+            }
+
+            function resetScroll() {
+                const content = modal.querySelector('.modal-content');
+                if (!content) return;
+                content.scrollTop = 0;
+                requestAnimationFrame(() => updateModalScrollState(modal));
+            }
+
+            function clearResendTimer() {
+                if (resendTimer) {
+                    clearInterval(resendTimer);
+                    resendTimer = null;
+                }
+            }
+
+            function resetResendButton() {
+                clearResendTimer();
+                verifyResend.disabled = false;
+                verifyResend.textContent = 'Resend code';
+            }
+
+            function startResendCooldown(seconds = 60) {
+                clearResendTimer();
+                let remaining = seconds;
+                verifyResend.disabled = true;
+                verifyResend.textContent = `Resend in ${remaining}s`;
+                resendTimer = setInterval(() => {
+                    remaining -= 1;
+                    if (remaining <= 0) {
+                        resetResendButton();
+                        return;
+                    }
+                    verifyResend.textContent = `Resend in ${remaining}s`;
+                }, 1000);
+            }
+
+            function showTab(tab) {
+                resetScroll();
+                const signIn = tab !== 'signup';
+                tabs.hidden = false;
+                signInForm.hidden = !signIn;
+                signUpForm.hidden = signIn;
+                verifyForm.hidden = true;
+                setError(signInError, '');
+                setError(signUpError, '');
+                setError(verifyError, '');
+
+                tabs.querySelectorAll('.auth-tab').forEach((button) => {
+                    button.classList.toggle('active', button.dataset.authTab === tab);
+                });
+
+                titleEl.textContent = signIn ? 'Sign in' : 'Create account';
+                subtitleEl.textContent = signIn
+                    ? 'Sign in to keep your files across devices.'
+                    : 'Create an account to keep your files across devices.';
+
+                if (signIn) {
+                    if (pending.email) signInEmail.value = pending.email;
+                    setTimeout(() => signInEmail.focus(), 30);
+                } else {
+                    if (pending.email) signUpEmail.value = pending.email;
+                    setTimeout(() => signUpName.focus(), 30);
+                }
+            }
+
+            function showVerify(email, password, message) {
+                resetScroll();
+                pending.email = email;
+                if (password !== undefined) pending.password = password;
+                tabs.hidden = true;
+                signInForm.hidden = true;
+                signUpForm.hidden = true;
+                verifyForm.hidden = false;
+                titleEl.textContent = 'Verify your email';
+                subtitleEl.textContent = message || 'Enter the 6-digit code we sent to your email.';
+                verifyEmailLabel.textContent = email;
+                verifyCode.value = '';
+                resetResendButton();
+                setError(verifyError, '');
+                setTimeout(() => verifyCode.focus(), 30);
+            }
+
+            function open(tab = 'signin') {
+                modal.classList.add('active');
+                drawModalBorder(modal);
+                showTab(tab);
+            }
+
+            function close() {
+                modal.classList.remove('active');
+                pending.password = '';
+                clearResendTimer();
+            }
+
+            async function handleSignIn(event) {
+                event.preventDefault();
+                setError(signInError, '');
+                const email = signInEmail.value.trim();
+                const password = signInPassword.value;
+
+                if (!email || !password) {
+                    setError(signInError, 'Enter your email and password.');
+                    return;
+                }
+
+                setBusy(signInSubmit, true, 'Signing in…');
+                try {
+                    const session = await TempfilePico.login(email, password);
+                    pending = { email: '', password: '' };
+                    close();
+                    await enterAccountMode(session.user);
+                    showToast('Signed in — your files are now synced');
+                } catch (err) {
+                    if (err?.status === 403) {
+                        showVerify(email, password, 'Verify your email to finish signing in. Check your inbox for the code.');
+                        TempfilePico.resendVerification(email)
+                            .then(() => showToast('Check your email for the verification code'))
+                            .catch(() => {});
+                    } else {
+                        setError(signInError, err?.message || 'Could not sign in.');
+                    }
+                } finally {
+                    setBusy(signInSubmit, false, 'Sign in');
+                }
+            }
+
+            async function handleSignUp(event) {
+                event.preventDefault();
+                setError(signUpError, '');
+                const name = signUpName.value.trim();
+                const email = signUpEmail.value.trim();
+                const password = signUpPassword.value;
+
+                if (!name || !email || !password) {
+                    setError(signUpError, 'Enter your name, email, and password.');
+                    return;
+                }
+                if (password.length < 8) {
+                    setError(signUpError, 'Password must be at least 8 characters.');
+                    return;
+                }
+
+                setBusy(signUpSubmit, true, 'Creating…');
+                try {
+                    await TempfilePico.signup({ name, email, password });
+                    showVerify(email, password, 'We sent a code to your email. Enter it below to finish.');
+                    showToast('Verification code sent');
+                } catch (err) {
+                    setError(signUpError, err?.message || 'Could not create your account.');
+                } finally {
+                    setBusy(signUpSubmit, false, 'Create account');
+                }
+            }
+
+            async function handleVerify(event) {
+                event.preventDefault();
+                setError(verifyError, '');
+                const code = verifyCode.value.replace(/\D+/g, '').slice(0, 6);
+                verifyCode.value = code;
+
+                if (code.length !== 6) {
+                    setError(verifyError, 'Enter the 6-digit code from your email.');
+                    return;
+                }
+
+                setBusy(verifySubmit, true, 'Verifying…');
+                try {
+                    try {
+                        await TempfilePico.verifyEmail(pending.email, code);
+                    } catch (err) {
+                        setError(verifyError, err?.message || 'Could not verify that code.');
+                        return;
+                    }
+
+                    if (!pending.password) {
+                        const email = pending.email;
+                        pending = { email, password: '' };
+                        showTab('signin');
+                        signInEmail.value = email;
+                        showToast('Email verified — sign in to continue');
+                        return;
+                    }
+
+                    try {
+                        const session = await TempfilePico.login(pending.email, pending.password);
+                        pending = { email: '', password: '' };
+                        close();
+                        await enterAccountMode(session.user);
+                        showToast('Account verified — signed in');
+                    } catch (_) {
+                        const email = pending.email;
+                        pending = { email, password: '' };
+                        showTab('signin');
+                        signInEmail.value = email;
+                        setError(signInError, 'Email verified. Sign in to continue.');
+                    }
+                } finally {
+                    setBusy(verifySubmit, false, 'Verify');
+                }
+            }
+
+            async function handleResend() {
+                if (!pending.email) return;
+                setError(verifyError, '');
+                verifyResend.disabled = true;
+                try {
+                    await TempfilePico.resendVerification(pending.email);
+                    startResendCooldown(60);
+                    showToast('A new code was sent');
+                } catch (err) {
+                    verifyResend.disabled = false;
+                    setError(verifyError, err?.message || 'Could not resend the code.');
+                }
+            }
+
+            function renderAccountArea() {
+                const area = document.getElementById('accountArea');
+                if (!area) return;
+                area.replaceChildren();
+
+                if (isCheckingMode()) {
+                    const status = document.createElement('span');
+                    status.className = 'account-status';
+                    status.textContent = 'Checking session…';
+                    area.appendChild(status);
+                    return;
+                }
+
+                if (isAccountMode() && AppState.user) {
+                    const chip = document.createElement('div');
+                    chip.className = 'account-chip';
+
+                    const avatar = document.createElement('span');
+                    avatar.className = 'account-avatar';
+                    const name = AppState.user.name || AppState.user.email || '?';
+                    avatar.textContent = name.trim().charAt(0).toUpperCase();
+
+                    const nameEl = document.createElement('span');
+                    nameEl.className = 'account-name';
+                    nameEl.textContent = AppState.user.name || AppState.user.email;
+                    nameEl.title = AppState.user.email || '';
+
+                    const signOut = document.createElement('button');
+                    signOut.type = 'button';
+                    signOut.className = 'account-signout';
+                    signOut.textContent = 'Sign out';
+                    signOut.addEventListener('click', signOutAccount);
+
+                    chip.append(avatar, nameEl, signOut);
+                    area.appendChild(chip);
+                    return;
+                }
+
+                const signIn = document.createElement('button');
+                signIn.type = 'button';
+                signIn.className = 'account-signin';
+                signIn.textContent = 'Sign in';
+                signIn.addEventListener('click', () => open('signin'));
+                area.appendChild(signIn);
+            }
+
+            async function signOutAccount() {
+                try {
+                    await TempfilePico.logout();
+                } catch (_) {
+                    // Local state is cleared by exitAccountMode.
+                }
+                exitAccountMode();
+                showToast('Signed out — local mode');
+            }
+
+            async function restoreSession() {
+                if (!isCheckingMode()) {
+                    renderAccountArea();
+                    updateModeUI();
+                    return;
+                }
+
+                try {
+                    const session = await TempfilePico.session();
+                    await enterAccountMode(session.user);
+                } catch (_) {
+                    TempfilePico.clearSession();
+                    exitAccountMode();
+                }
+            }
+
+            function init() {
+                tabs.querySelectorAll('.auth-tab').forEach((button) => {
+                    button.addEventListener('click', () => showTab(button.dataset.authTab));
+                });
+
+                signInForm.addEventListener('submit', handleSignIn);
+                signUpForm.addEventListener('submit', handleSignUp);
+                verifyForm.addEventListener('submit', handleVerify);
+
+                document.querySelectorAll('[data-auth-close]').forEach((button) => {
+                    button.addEventListener('click', close);
+                });
+
+                verifyBack.addEventListener('click', () => {
+                    showTab('signin');
+                    if (pending.email) signInEmail.value = pending.email;
+                });
+
+                verifyResend.addEventListener('click', handleResend);
+
+                verifySignIn.addEventListener('click', () => {
+                    const email = pending.email;
+                    pending = { email, password: '' };
+                    showTab('signin');
+                    signInEmail.value = email;
+                });
+
+                modal.addEventListener('click', (event) => {
+                    if (event.target === modal) close();
+                });
+
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && modal.classList.contains('active')) {
+                        close();
+                    }
+                });
+
+                renderAccountArea();
+                updateModeUI();
+            }
+
+            return { init, open, close, renderAccountArea, restoreSession };
+        })();
+
+        AuthUI.init();
+        AuthUI.restoreSession();
 
         // ========== ROTATE AD MESSAGE ==========
         const adMessages = [

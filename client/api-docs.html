@@ -197,6 +197,15 @@
                 Use the same <code>secretToken</code> for all three calls so the server knows the files are yours.
             </div>
 
+            <div class="rules" style="background:#f0eeea; border-color:#a29bfe;">
+                <strong>Signed-in accounts.</strong> Account sign-up, sign-in, and the cross-device media
+                library are handled by the Pico API. See the
+                <a href="https://pico.uppixl.com/api-docs" target="_blank" rel="noopener noreferrer" style="color:#6c5ce7;">Pico API reference</a>
+                for <code>/auth/*</code>, <code>/orgs</code>, and <code>/orgs/&#123;orgID&#125;/media</code>.
+                Signed-in files also support extend, rename, replace, and preview/download behavior through that API.
+                The endpoints on this page remain the anonymous, browser-local flow.
+            </div>
+
             <!-- ── 1. GET /temp-file-url ──────────────────────────────── -->
             <div class="card">
                 <div class="card-head">
