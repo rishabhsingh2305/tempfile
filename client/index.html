@@ -85,44 +85,57 @@
 
         .account-signin {
             border: 1.5px solid var(--ink-black);
-            background: white;
+            background: #fff;
             color: var(--ink-black);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.72rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            padding: 8px 16px;
+            padding: 4px 13px 3px;
             cursor: pointer;
             white-space: nowrap;
-            transition: background 0.15s, color 0.15s;
+            box-shadow: 3px 3px 0 #a29bfe;
+            transform: rotate(-1deg);
+            transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+        }
+
+        .account-signin::after {
+            content: " ↗";
+            font-family: 'Inter', sans-serif;
+            font-size: 0.62rem;
+            vertical-align: super;
         }
 
         .account-signin:hover {
-            background: var(--ink-black);
-            color: white;
+            background: #faf8f5;
+            transform: rotate(0deg) translate(-1px, -1px);
+            box-shadow: 4px 4px 0 #a29bfe;
         }
 
         .account-chip {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 5px 8px 5px 5px;
-            border: 1.5px solid #ddd;
-            background: white;
+            padding: 4px 9px 4px 4px;
+            border: 1.5px solid var(--ink-black);
+            background: #fff;
+            box-shadow: 3px 3px 0 #a29bfe;
+            transform: rotate(-0.6deg);
         }
 
         .account-avatar {
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #a29bfe;
-            color: white;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 800;
+            border: 1.5px solid var(--ink-black);
+            border-radius: 50%;
+            background: #fdcb6e;
+            color: var(--ink-black);
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            box-shadow: 2px 2px 0 rgba(45, 45, 45, 0.12);
         }
 
         .account-name {
@@ -130,19 +143,30 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            font-size: 0.72rem;
-            font-weight: 600;
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            font-weight: 700;
             color: var(--ink-black);
+        }
+
+        .account-dot {
+            width: 7px;
+            height: 7px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #00b894;
+            border: 1px solid #079c7c;
         }
 
         .account-signout {
             border: none;
             background: none;
-            color: #999;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.66rem;
+            color: #888;
+            font-family: 'Caveat', cursive;
+            font-size: 0.95rem;
             cursor: pointer;
             text-decoration: underline;
+            text-underline-offset: 3px;
             padding: 0;
         }
 
@@ -151,20 +175,30 @@
         }
 
         .account-status {
-            font-size: 0.7rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
             color: #aaa;
         }
 
         .mode-note {
             max-width: 1100px;
-            margin: 0 auto 22px;
-            font-size: 0.72rem;
-            line-height: 1.5;
-            color: #999;
+            margin: 0 auto 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.12rem;
+            line-height: 1.4;
+            color: #888;
+            transform: rotate(-0.3deg);
         }
 
         .mode-note strong {
-            color: #666;
+            color: var(--ink-black);
+            font-weight: 700;
+            padding: 0 3px;
+            background: linear-gradient(transparent 58%, #fdcb6e 58%);
+        }
+
+        .mode-note[data-mode="account"] strong {
+            background: linear-gradient(transparent 58%, #dcd6ff 58%);
         }
 
         .mode-note-link {
@@ -172,9 +206,11 @@
             background: none;
             padding: 0;
             color: #6c5ce7;
-            font-family: inherit;
+            font-family: 'Caveat', cursive;
             font-size: inherit;
+            font-weight: 700;
             text-decoration: underline;
+            text-underline-offset: 3px;
             cursor: pointer;
         }
 
@@ -183,9 +219,30 @@
             overflow-y: auto;
         }
 
+        #authModal .modal-card,
+        #extendModal .modal-card,
+        #updateModal .modal-card {
+            box-shadow: 8px 8px 0 #a29bfe;
+        }
+
+        #authModal .modal-card::before {
+            content: "";
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            width: 82px;
+            height: 22px;
+            transform: translateX(-50%) rotate(-2deg);
+            background: rgba(253, 203, 110, 0.62);
+            border: 1px solid rgba(45, 45, 45, 0.1);
+            z-index: 3;
+            pointer-events: none;
+        }
+
         .auth-tabs {
             display: flex;
-            border-bottom: 1.5px solid #eee;
+            gap: 4px;
+            border-bottom: 1.5px dashed #d8d2c4;
             margin-bottom: 18px;
         }
 
@@ -195,12 +252,12 @@
 
         .auth-tab {
             flex: 1;
-            padding: 9px 6px;
+            padding: 7px 6px 6px;
             border: none;
             border-bottom: 2px solid transparent;
             background: none;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.78rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
             font-weight: 700;
             color: #999;
             cursor: pointer;
@@ -209,21 +266,25 @@
         .auth-tab.active {
             color: var(--ink-black);
             border-bottom-color: var(--ink-black);
+            background: linear-gradient(transparent 64%, #fdcb6e 64%);
         }
 
         .auth-error {
-            background: #ffeaea;
+            background: #fff5f5;
+            border: 1.5px dashed #e74c3c;
             color: #c0392b;
             font-size: 0.75rem;
             line-height: 1.45;
             padding: 8px 10px;
             margin-bottom: 12px;
+            transform: rotate(-0.35deg);
         }
 
         .auth-hint {
-            font-size: 0.68rem;
-            color: #aaa;
-            line-height: 1.5;
+            font-family: 'Caveat', cursive;
+            font-size: 0.98rem;
+            color: #999;
+            line-height: 1.35;
             margin-top: 8px;
         }
 
@@ -232,9 +293,11 @@
             background: none;
             padding: 0;
             color: #6c5ce7;
-            font-family: inherit;
-            font-size: inherit;
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+            font-weight: 700;
             text-decoration: underline;
+            text-underline-offset: 3px;
             cursor: pointer;
         }
 
@@ -248,6 +311,38 @@
             color: var(--ink-black);
             font-weight: 700;
             word-break: break-all;
+        }
+
+        #authModal .setting-input {
+            background: #fff;
+            border: 1.5px solid #d8d2c4;
+            box-shadow: 2px 2px 0 rgba(45, 45, 45, 0.06);
+        }
+
+        #authModal .setting-input:focus {
+            border-color: #a29bfe;
+            box-shadow: 3px 3px 0 #a29bfe;
+        }
+
+        #authModal .modal-btn-upload,
+        #extendModal .modal-btn-upload,
+        #updateModal .modal-btn-upload {
+            box-shadow: 3px 3px 0 #a29bfe;
+        }
+
+        #authModal .modal-btn-cancel,
+        #extendModal .modal-btn-cancel,
+        #updateModal .modal-btn-cancel {
+            box-shadow: 3px 3px 0 #e8e3da;
+        }
+
+        #authModal .modal-btn-upload:hover,
+        #authModal .modal-btn-cancel:hover,
+        #extendModal .modal-btn-upload:hover,
+        #extendModal .modal-btn-cancel:hover,
+        #updateModal .modal-btn-upload:hover,
+        #updateModal .modal-btn-cancel:hover {
+            transform: translate(-1px, -1px);
         }
 
         .load-more-row {
@@ -290,42 +385,105 @@
         /* --- ACCOUNT FILE ACTIONS --- */
         .card-file-actions {
             display: flex;
-            gap: 10px;
-            margin-top: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 7px;
             z-index: 6;
         }
 
         .card-action-link {
-            border: none;
-            background: none;
-            padding: 0;
-            color: #6c5ce7;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.6rem;
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            border: 1.3px solid #d8d2c4;
+            background: #faf8f5;
+            color: var(--ink-black);
+            padding: 1px 7px 0;
+            font-family: 'Caveat', cursive;
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.25;
+            text-decoration: none;
             cursor: pointer;
+            box-shadow: 1.5px 1.5px 0 rgba(45, 45, 45, 0.08);
+            transform: rotate(-1deg);
+            transition: background 0.12s, border-color 0.12s, transform 0.12s, box-shadow 0.12s;
+        }
+
+        .card-action-link:nth-child(2) {
+            transform: rotate(0.8deg);
         }
 
         .card-action-link:hover {
-            color: #4834d4;
+            background: #fdcb6e;
+            border-color: var(--ink-black);
+            transform: rotate(0deg) translate(-1px, -1px);
+            box-shadow: 2.5px 2.5px 0 rgba(45, 45, 45, 0.12);
+        }
+
+        .card-action-link .action-glyph {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.68rem;
+            line-height: 1;
         }
 
         .extend-slider-wrap {
             margin-top: 4px;
+            padding: 10px 12px 6px;
+            background: #faf8f5;
+            border: 1.5px dashed #d8d2c4;
         }
 
         .extend-slider {
+            -webkit-appearance: none;
+            appearance: none;
             width: 100%;
+            height: 24px;
             margin: 8px 0 2px;
-            accent-color: var(--ink-black);
+            background: transparent;
             cursor: pointer;
+        }
+
+        .extend-slider::-webkit-slider-runnable-track {
+            height: 3px;
+            background: var(--ink-black);
+        }
+
+        .extend-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            margin-top: -9px;
+            border-radius: 50%;
+            border: 2px solid var(--ink-black);
+            background: #fff;
+            box-shadow: 2px 2px 0 #a29bfe;
+            cursor: grab;
+        }
+
+        .extend-slider:active::-webkit-slider-thumb {
+            cursor: grabbing;
+        }
+
+        .extend-slider::-moz-range-track {
+            height: 3px;
+            background: var(--ink-black);
+        }
+
+        .extend-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--ink-black);
+            background: #fff;
+            box-shadow: 2px 2px 0 #a29bfe;
+            cursor: grab;
         }
 
         .slider-value {
             font-family: 'Caveat', cursive;
-            font-size: 1.55rem;
+            font-size: 1.8rem;
             font-weight: 700;
             line-height: 1.1;
             text-align: center;
@@ -335,9 +493,10 @@
         .slider-ticks {
             display: flex;
             justify-content: space-between;
-            margin-top: 2px;
-            font-size: 0.55rem;
-            color: #aaa;
+            margin-top: 3px;
+            font-family: 'Caveat', cursive;
+            font-size: 0.85rem;
+            color: #999;
             user-select: none;
         }
 
@@ -348,12 +507,13 @@
 
         .expiry-preview {
             margin-top: 10px;
-            padding: 8px 10px;
-            background: #faf8f5;
-            border: 1px solid #e8e3da;
-            font-size: 0.72rem;
+            padding: 9px 12px;
+            background: #fff;
+            border: 1.5px dashed #d8d2c4;
+            font-size: 0.78rem;
             color: #777;
             line-height: 1.45;
+            transform: rotate(-0.3deg);
         }
 
         .expiry-preview strong {
@@ -362,50 +522,86 @@
 
         .display-options {
             display: flex;
-            gap: 0;
+            gap: 6px;
         }
 
         .display-option {
             flex: 1;
-            padding: 9px 6px;
-            border: 1.5px solid #ddd;
+            padding: 5px 6px 4px;
+            border: 1.5px solid #d8d2c4;
             background: #faf8f5;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 600;
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            font-weight: 700;
             color: #888;
             cursor: pointer;
             text-align: center;
+            transform: rotate(-0.8deg);
+            transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.12s;
         }
 
-        .display-option + .display-option {
-            border-left: none;
+        .display-option:nth-child(2) {
+            transform: rotate(0.7deg);
         }
 
         .display-option.active {
-            background: var(--ink-black);
+            background: #a29bfe;
             border-color: var(--ink-black);
-            color: white;
+            color: var(--ink-black);
+            box-shadow: 2px 2px 0 rgba(45, 45, 45, 0.14);
+            transform: rotate(0deg);
         }
 
         .update-file-picker {
             width: 100%;
+            padding: 8px;
+            border: 1.5px dashed #d8d2c4;
+            background: #faf8f5;
             font-family: 'Inter', sans-serif;
-            font-size: 0.72rem;
-            color: #777;
+            font-size: 0.7rem;
+            color: #888;
+        }
+
+        .update-file-picker::file-selector-button {
+            margin-right: 8px;
+            padding: 3px 10px;
+            border: 1.5px solid var(--ink-black);
+            background: #fff;
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink-black);
+            box-shadow: 2px 2px 0 #a29bfe;
+            cursor: pointer;
         }
 
         .update-file-name {
-            margin-top: 4px;
-            font-size: 0.68rem;
+            margin-top: 5px;
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
             color: #999;
         }
 
         .update-progress {
+            -webkit-appearance: none;
+            appearance: none;
             width: 100%;
-            height: 8px;
+            height: 9px;
             margin-top: 10px;
-            accent-color: #6c5ce7;
+            border: 1px solid #d8d2c4;
+            background: #faf8f5;
+        }
+
+        .update-progress::-webkit-progress-bar {
+            background: #faf8f5;
+        }
+
+        .update-progress::-webkit-progress-value {
+            background: #a29bfe;
+        }
+
+        .update-progress::-moz-progress-bar {
+            background: #a29bfe;
         }
 
         .update-actions {
@@ -708,7 +904,7 @@
 
         /* Empty state */
         .empty-state {
-            grid-column: 4 / -1;
+            grid-column: 1 / -1;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -2615,6 +2811,7 @@
             const note = document.getElementById('modeNote');
             if (note) {
                 note.replaceChildren();
+                note.dataset.mode = isAccountMode() ? 'account' : isCheckingMode() ? 'checking' : 'local';
                 if (isCheckingMode()) {
                     note.textContent = 'Restoring your session…';
                 } else if (isAccountMode()) {
@@ -3135,8 +3332,8 @@
                         <span class="file-name-label" title="${escapeHtml(item.name)}">${escapeHtml(label)}</span>
                         ${source === 'pico' ? `
                             <div class="card-file-actions">
-                                ${hasExpiry ? '<button type="button" class="card-action-link" data-action="extend">Extend</button>' : ''}
-                                <button type="button" class="card-action-link" data-action="update">Update</button>
+                                ${hasExpiry ? '<button type="button" class="card-action-link" data-action="extend"><span class="action-glyph" aria-hidden="true">↻</span> Extend</button>' : ''}
+                                <button type="button" class="card-action-link" data-action="update"><span class="action-glyph" aria-hidden="true">✎</span> Update</button>
                             </div>
                         ` : ''}
                     </div>
@@ -4958,10 +5155,10 @@
                     button.classList.toggle('active', button.dataset.authTab === tab);
                 });
 
-                titleEl.textContent = signIn ? 'Sign in' : 'Create account';
+                titleEl.textContent = signIn ? 'Welcome back' : 'Create your account';
                 subtitleEl.textContent = signIn
                     ? 'Sign in to keep your files across devices.'
-                    : 'Create an account to keep your files across devices.';
+                    : 'Sync files across devices and manage them anywhere.';
 
                 if (signIn) {
                     if (pending.email) signInEmail.value = pending.email;
@@ -5149,13 +5346,17 @@
                     nameEl.textContent = AppState.user.name || AppState.user.email;
                     nameEl.title = AppState.user.email || '';
 
+                    const dot = document.createElement('span');
+                    dot.className = 'account-dot';
+                    dot.title = 'Synced to your account';
+
                     const signOut = document.createElement('button');
                     signOut.type = 'button';
                     signOut.className = 'account-signout';
                     signOut.textContent = 'Sign out';
                     signOut.addEventListener('click', signOutAccount);
 
-                    chip.append(avatar, nameEl, signOut);
+                    chip.append(avatar, nameEl, dot, signOut);
                     area.appendChild(chip);
                     return;
                 }
