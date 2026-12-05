@@ -264,14 +264,19 @@
         });
     }
 
-    async function ensureOrg() {
+    async function ensureOrg({ currentOrgId = "", refresh = false } = {}) {
         const user = getUser();
         if (!user?.id) throw new ApiError(401, "Not signed in");
 
+        // Reuse the org already in memory / localStorage. The list call is only
+        // needed for a new browser, a new account, or a forced refresh.
+        const cached = refresh ? "" : (currentOrgId || cachedOrgId(user.id));
+        if (cached) return { id: cached };
+
         const page = await listOrgs(ORG_TAG);
         const items = Array.isArray(page?.items) ? page.items : [];
-        const cached = cachedOrgId(user.id);
-        let org = items.find((item) => item.id === cached) ||
+        const stored = cachedOrgId(user.id);
+        let org = items.find((item) => item.id === stored) ||
             items.find((item) => Array.isArray(item.tags) && item.tags.includes(ORG_TAG)) ||
             items[0] ||
             null;

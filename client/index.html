@@ -21,7 +21,7 @@
     
     <link rel="icon" type="image/png" href="/logo.png">
     
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --paper-white: #faf8f5;
@@ -199,6 +199,10 @@
 
         .mode-note[data-mode="account"] strong {
             background: linear-gradient(transparent 58%, #dcd6ff 58%);
+        }
+
+        .mode-note-status {
+            color: #aaa;
         }
 
         .mode-note-link {
@@ -580,6 +584,46 @@
             font-family: 'Caveat', cursive;
             font-size: 1rem;
             color: #999;
+        }
+
+        .update-editor-host {
+            height: 280px;
+            border: 1.5px solid #d8d2c4;
+            background: #faf8f5;
+            overflow: hidden;
+        }
+
+        .update-editor-host[hidden] {
+            display: none;
+        }
+
+        #updateEditorRow[hidden] {
+            display: none;
+        }
+
+        .update-editor-host .monaco-editor {
+            height: 100%;
+        }
+
+        #updateEditor {
+            min-height: 240px;
+        }
+
+        .update-editor-status {
+            margin-top: 6px;
+            font-family: 'Caveat', cursive;
+            font-size: 0.95rem;
+            color: #999;
+        }
+
+        .update-editor-status:empty {
+            display: none;
+        }
+
+        .update-editor-help {
+            margin-top: 4px;
+            font-size: 0.62rem;
+            color: #bbb;
         }
 
         .update-progress {
@@ -967,6 +1011,20 @@
             transform: translateY(0) scale(1);
         }
 
+        /* Monaco positions its suggest widget with position: fixed. A transform
+           on the modal card (even an identity transform) makes the widget
+           position itself relative to the card instead of the viewport. */
+        .modal-overlay.active #editorModalCard,
+        .modal-overlay.active #updateModalCard {
+            transform: none;
+        }
+
+        /* The suggestion row already shows the detail inline. The detached
+           details tooltip is mispositioned inside the modal, so hide it. */
+        .suggest-details-container {
+            display: none !important;
+        }
+
         /* Clickable card */
         .card-wrapper:not(.upload-card)[data-url] {
             cursor: pointer;
@@ -1107,9 +1165,9 @@
             border: 1.5px solid #ddd;
             border-radius: 0;
             padding: 12px;
-            font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
-            font-size: 0.8rem;
-            line-height: 1.5;
+            font-family: "JetBrains Mono", ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+            font-size: 13.5px;
+            line-height: 1.55;
             color: var(--ink-black);
             background: #faf8f5;
             outline: none;
@@ -1118,6 +1176,114 @@
 
         .editor-textarea:focus {
             border-color: #a29bfe;
+        }
+
+        .editor-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .editor-expand-btn {
+            border: 1.5px solid #d8d2c4;
+            background: #faf8f5;
+            color: #777;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            cursor: pointer;
+            transition: background 0.12s, border-color 0.12s, color 0.12s;
+        }
+
+        .editor-expand-btn:hover {
+            background: #fdcb6e;
+            border-color: var(--ink-black);
+            color: var(--ink-black);
+        }
+
+        .editor-expand-btn[aria-pressed="true"] {
+            background: #e8e4ff;
+            border-color: #a29bfe;
+            color: var(--ink-black);
+        }
+
+        .modal-card.editor-expanded {
+            max-width: min(1100px, calc(100vw - 40px));
+            height: calc(100vh - 40px);
+            height: calc(100dvh - 40px);
+            max-height: calc(100vh - 40px);
+            max-height: calc(100dvh - 40px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-card.editor-expanded .modal-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .modal-card.editor-expanded #editorContentRow,
+        .modal-card.editor-expanded #updateEditorRow {
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 auto;
+            min-height: auto;
+        }
+
+        .modal-card.editor-expanded #editorContentRow .update-editor-host,
+        .modal-card.editor-expanded #updateEditorRow .update-editor-host {
+            flex: 1;
+            height: auto;
+            min-height: clamp(320px, 42vh, 560px);
+        }
+
+        .modal-card.editor-expanded #editorContentRow .editor-textarea,
+        .modal-card.editor-expanded #updateEditorRow .editor-textarea {
+            flex: 1;
+            min-height: clamp(320px, 42vh, 560px);
+        }
+
+        .modal-card.editor-expanded .auth-hint,
+        .modal-card.editor-expanded #editorHint {
+            display: none;
+        }
+
+        .modal-card.editor-expanded .modal-actions {
+            position: sticky;
+            bottom: 0;
+            z-index: 3;
+            margin-top: 12px;
+            padding: 12px 0 4px;
+            background: #ffffff;
+            box-shadow: 0 -8px 16px rgba(250, 248, 245, 0.92);
+        }
+
+        .modal-card.editor-expanded {
+            padding: 20px 24px 16px;
+        }
+
+        .modal-card.editor-expanded .modal-title {
+            font-size: 1.35rem;
+            margin-bottom: 2px;
+        }
+
+        .modal-card.editor-expanded .modal-filename {
+            margin-bottom: 10px;
+        }
+
+        .modal-card.editor-expanded .setting-row {
+            margin-bottom: 10px;
+        }
+
+        .modal-card.editor-expanded .setting-label {
+            margin-bottom: 4px;
         }
 
         .editor-filename-row {
@@ -1549,6 +1715,8 @@
             .account-name { display: none; }
             .mode-note { margin-bottom: 18px; }
             .modal-card { padding: 24px 20px 20px; }
+            .update-editor-host { height: 220px; }
+            #updateEditor { min-height: 200px; }
             .seo-footer { margin: 40px auto 30px; padding: 0 20px; }
         }
         @media (max-height: 700px) {
@@ -1719,7 +1887,7 @@
 
         <!-- Editor Modal -->
         <div class="modal-overlay" id="editorModal">
-            <div class="modal-card modal-card-wide">
+            <div class="modal-card modal-card-wide" id="editorModalCard">
                 <svg class="modal-border-svg"></svg>
                 <div class="modal-content">
                     <div class="modal-title">Create a file</div>
@@ -1744,9 +1912,15 @@
                         </div>
                     </div>
 
-                    <div class="setting-row">
-                        <div class="setting-label">Content</div>
+                    <div class="setting-row" id="editorContentRow">
+                        <div class="setting-label editor-label-row">
+                            <span>Content</span>
+                            <button type="button" class="editor-expand-btn" id="editorExpandBtn" aria-pressed="false">Expand</button>
+                        </div>
+                        <div class="update-editor-host" id="editorHost" hidden></div>
                         <textarea class="editor-textarea" id="editorContent" placeholder="Start typing…"></textarea>
+                        <div class="update-editor-status" id="editorStatus"></div>
+                        <div class="update-editor-help" id="editorHelp" hidden>Ctrl+Space for suggestions · Tab to indent</div>
                     </div>
 
                     <div class="modal-actions">
@@ -1918,16 +2092,27 @@
 
         <!-- Update file modal -->
         <div class="modal-overlay" id="updateModal">
-            <div class="modal-card">
+            <div class="modal-card" id="updateModalCard">
                 <svg class="modal-border-svg"></svg>
                 <div class="modal-content">
                     <div class="modal-title">Update file</div>
                     <div class="modal-filename" id="updateFilename"></div>
-                    <p class="auth-hint">The public link stays the same when you replace the file.</p>
+                    <p class="auth-hint" id="updateHint">The public link stays the same when you update the file.</p>
 
                     <div class="setting-row">
                         <div class="setting-label">File name</div>
                         <input type="text" class="setting-input" id="updateName" maxlength="120" autocomplete="off">
+                    </div>
+
+                    <div class="setting-row" id="updateEditorRow" hidden>
+                        <div class="setting-label editor-label-row">
+                            <span>Edit content</span>
+                            <button type="button" class="editor-expand-btn" id="updateEditorExpandBtn" aria-pressed="false">Expand</button>
+                        </div>
+                        <div class="update-editor-host" id="updateEditorHost" hidden></div>
+                        <textarea class="editor-textarea" id="updateEditor" spellcheck="false" disabled placeholder="Loading content…"></textarea>
+                        <div class="update-editor-status" id="updateEditorStatus"></div>
+                        <div class="update-editor-help" id="updateEditorHelp" hidden>Ctrl+Space for suggestions · Tab to indent</div>
                     </div>
 
                     <div class="setting-row">
@@ -1940,7 +2125,7 @@
                     </div>
 
                     <div class="setting-row">
-                        <div class="setting-label">Replace file</div>
+                        <div class="setting-label" id="updateReplaceLabel">Replace file</div>
                         <input type="file" class="update-file-picker" id="updateFileInput">
                         <div class="update-file-name" id="updateFileName">Leave empty to keep the current file.</div>
                     </div>
@@ -1985,7 +2170,7 @@
         </filter>
     </svg>
 
-    <script src="https://unpkg.com/roughjs@4.5.2/bundled/rough.js"></script>
+    <script src="./rough.js"></script>
     <script src="./pico-api.js"></script>
 
     <script>
@@ -2000,6 +2185,10 @@
             accountError: '',
             nextOffset: null,
         };
+        // Media created/updated while a list refresh is in flight. They are
+        // merged into the fetched page so an upload never disappears.
+        const pendingMediaUpdates = new Map();
+        const pendingMediaDeletes = new Set();
         if (window.TempfilePico && window.TempfilePico.isLoggedIn()) {
             AppState.mode = 'checking';
             AppState.user = window.TempfilePico.getUser();
@@ -2338,15 +2527,20 @@
         // ========== RESIZE OBSERVER ==========
         const ro = new ResizeObserver(() => scheduleDrawAll());
 
-        window.addEventListener('load', () => {
+        function initCardDrawing() {
             const grid = document.getElementById('cardGrid');
             if (grid) ro.observe(grid);
 
             const uploadArea = document.querySelector('.upload-area');
             if (uploadArea) ro.observe(uploadArea);
 
-            drawAll();
-        });
+            scheduleDrawAll();
+        }
+
+        // Draw as soon as the DOM is ready instead of waiting for GTM, ads, and
+        // fonts to finish. The load listener below is just a final redraw.
+        initCardDrawing();
+        window.addEventListener('load', () => scheduleDrawAll(), { once: true });
 
         // ========== TTL HELPERS ==========
         function fmtTtl(expiresAt) {
@@ -2818,6 +3012,12 @@
                     const strong = document.createElement('strong');
                     strong.textContent = 'Account mode';
                     note.append(strong, ' — files are saved to your account and synced across devices. Local files from this browser stay saved and return when you sign out.');
+                    if (AppState.loadingAccount) {
+                        const status = document.createElement('span');
+                        status.className = 'mode-note-status';
+                        status.textContent = ' · refreshing…';
+                        note.append(status);
+                    }
                 } else {
                     const strong = document.createElement('strong');
                     strong.textContent = 'Local mode';
@@ -2836,36 +3036,67 @@
         async function loadAccountMedia({ append = false } = {}) {
             if (!isAccountMode() || !window.TempfilePico) return;
 
+            const hadMedia = AppState.media.length > 0;
+            const previousNextOffset = AppState.nextOffset;
             AppState.loadingAccount = true;
             AppState.accountError = '';
             if (!append) {
-                AppState.media = [];
-                AppState.mediaLoaded = false;
                 AppState.nextOffset = null;
             }
             updateModeUI();
-            renderActivityCards();
+            // Keep existing cards mounted while refreshing; only show the
+            // loading/empty state when there is nothing to display yet.
+            if (!hadMedia) renderActivityCards();
 
             try {
-                const org = await TempfilePico.ensureOrg();
+                let org = await TempfilePico.ensureOrg({ currentOrgId: AppState.orgId });
                 AppState.orgId = org?.id || null;
                 if (!AppState.orgId) throw new Error('Could not create your account workspace');
 
-                const page = await TempfilePico.listMedia(AppState.orgId, {
+                const fetchPage = () => TempfilePico.listMedia(AppState.orgId, {
                     limit: 100,
                     offset: append ? (AppState.nextOffset ?? AppState.media.length) : 0,
                 });
+
+                let page;
+                try {
+                    page = await fetchPage();
+                } catch (err) {
+                    // A cached org ID can go stale; resolve it once before failing.
+                    if (err?.status !== 404) throw err;
+                    org = await TempfilePico.ensureOrg({ refresh: true });
+                    AppState.orgId = org?.id || null;
+                    if (!AppState.orgId) throw err;
+                    page = await fetchPage();
+                }
+
                 const items = Array.isArray(page?.items) ? page.items : [];
                 AppState.media = append ? [...AppState.media, ...items] : items;
                 AppState.nextOffset = page?.nextOffset ?? null;
                 AppState.mediaLoaded = true;
+
+                if (pendingMediaUpdates.size > 0) {
+                    pendingMediaUpdates.forEach((media, id) => {
+                        const index = AppState.media.findIndex((item) => item.id === id);
+                        if (index >= 0) AppState.media[index] = media;
+                        else AppState.media.unshift(media);
+                    });
+                    pendingMediaUpdates.clear();
+                }
+
+                if (pendingMediaDeletes.size > 0) {
+                    AppState.media = AppState.media.filter((media) => !pendingMediaDeletes.has(media.id));
+                    pendingMediaDeletes.clear();
+                }
             } catch (err) {
                 AppState.accountError = err?.message || 'Could not load your files';
+                if (!append) AppState.nextOffset = previousNextOffset;
                 if (err?.status === 401) {
                     exitAccountMode();
                     showToast('Session expired — sign in again', 3500);
                     return;
                 }
+                if (hadMedia) showToast('Could not refresh your files', 3000);
             } finally {
                 AppState.loadingAccount = false;
                 updateModeUI();
@@ -2997,10 +3228,16 @@
             const filenameInput = document.getElementById('editorFilename');
             const contentInput = document.getElementById('editorContent');
             const formatChips = document.getElementById('editorFormatChips');
+            const editorHost = document.getElementById('editorHost');
+            const editorStatus = document.getElementById('editorStatus');
+            const editorHelp = document.getElementById('editorHelp');
 
             let activeDraftId = null;
             let sessionDirty = false;
             let draftSaveTimer = null;
+            let codeEditor = null;
+            let codeEditorLoading = false;
+            let suppressEditorChange = false;
 
             const MIME_BY_EXT = {
                 txt: 'text/plain',
@@ -3083,18 +3320,88 @@
                 return active?.dataset.ext || EDITOR.DEFAULT_EXTENSION;
             }
 
+            function currentFilename() {
+                const name = filenameInput.value.trim();
+                return name || defaultFilename(getActiveExtension());
+            }
+
+            function updateCodeEditorLanguage() {
+                if (!codeEditor) return;
+                codeEditor.setLanguage(currentFilename(), '');
+            }
+
+            function getContent() {
+                return codeEditor ? codeEditor.getValue() : contentInput.value;
+            }
+
+            function setContent(value) {
+                const text = value || '';
+                suppressEditorChange = true;
+                try {
+                    if (codeEditor) codeEditor.setValue(text);
+                    else contentInput.value = text;
+                } finally {
+                    suppressEditorChange = false;
+                }
+            }
+
+            async function ensureCodeEditor() {
+                if (codeEditor || codeEditorLoading) return;
+                codeEditorLoading = true;
+                if (editorStatus) editorStatus.textContent = 'Loading editor…';
+
+                const module = await loadEditorModule().catch(() => null);
+                if (!module) {
+                    codeEditorLoading = false;
+                    if (editorStatus) editorStatus.textContent = 'Using plain editor — code editor unavailable.';
+                    if (editorHelp) editorHelp.hidden = true;
+                    return;
+                }
+
+                try {
+                    editorHost.hidden = false;
+                    contentInput.hidden = true;
+                    codeEditor = await module.createEditor({
+                        parent: editorHost,
+                        doc: contentInput.value,
+                        filename: currentFilename(),
+                        contentType: '',
+                        onChange: () => {
+                            if (suppressEditorChange) return;
+                            sessionDirty = true;
+                            scheduleDraftSave();
+                        },
+                    });
+                    codeEditorLoading = false;
+                    if (editorStatus) editorStatus.textContent = '';
+                    if (editorHelp) editorHelp.hidden = false;
+                    requestAnimationFrame(() => {
+                        if (modal.classList.contains('active')) codeEditor?.focus();
+                        updateModalScrollState(modal);
+                    });
+                } catch (err) {
+                    console.warn('Editor failed to create the create-file editor:', err);
+                    codeEditorLoading = false;
+                    editorHost.hidden = true;
+                    contentInput.hidden = false;
+                    if (editorHelp) editorHelp.hidden = true;
+                    if (editorStatus) editorStatus.textContent = 'Using plain editor — code editor unavailable.';
+                }
+            }
+
             function setFormatExtension(ext) {
                 formatChips.querySelectorAll('.format-chip').forEach((chip) => {
                     chip.classList.toggle('active', chip.dataset.ext === ext);
                 });
                 const base = stripExtension(filenameInput.value.trim()) || 'note';
                 filenameInput.value = `${base}.${ext}`;
+                updateCodeEditorLanguage();
             }
 
             function resetForm() {
                 activeDraftId = newDraftId();
                 filenameInput.value = defaultFilename(EDITOR.DEFAULT_EXTENSION);
-                contentInput.value = '';
+                setContent('');
                 setFormatExtension(EDITOR.DEFAULT_EXTENSION);
                 sessionDirty = false;
             }
@@ -3102,7 +3409,7 @@
             function applyDraftToForm(draft) {
                 activeDraftId = draft.id;
                 filenameInput.value = draft.filename;
-                contentInput.value = draft.content || '';
+                setContent(draft.content || '');
                 setFormatExtension(draft.ext || EDITOR_EXT_FROM_NAME(draft.filename));
                 sessionDirty = false;
             }
@@ -3112,16 +3419,16 @@
                 return new File([content], filename, { type, lastModified: Date.now() });
             }
 
-            function saveDraftNow() {
+            function saveDraftNow({ render = true } = {}) {
                 if (!modal.classList.contains('active')) return;
-                const content = contentInput.value;
+                const content = getContent();
                 const filename = filenameInput.value.trim();
                 const ext = getActiveExtension();
                 if (!activeDraftId) activeDraftId = newDraftId();
 
                 if (!content.trim()) {
                     if (sessionDirty) removeDraft(activeDraftId);
-                    renderDraftCards();
+                    if (render) renderDraftCards();
                     return;
                 }
 
@@ -3131,13 +3438,14 @@
                     content,
                     ext,
                 });
-                renderDraftCards();
+                if (render) renderDraftCards();
             }
 
             function scheduleDraftSave() {
                 if (!modal.classList.contains('active')) return;
                 clearTimeout(draftSaveTimer);
-                draftSaveTimer = setTimeout(saveDraftNow, EDITOR.DRAFT_SAVE_MS);
+                // Autosave without rebuilding the card grid behind the modal.
+                draftSaveTimer = setTimeout(() => saveDraftNow({ render: false }), EDITOR.DRAFT_SAVE_MS);
             }
 
             function open(opts = {}) {
@@ -3153,7 +3461,9 @@
 
                 modal.classList.add('active');
                 drawModalBorder(modal);
-                contentInput.focus();
+                if (codeEditor) codeEditor.focus();
+                else contentInput.focus();
+                ensureCodeEditor();
                 if (!opts.silent && opts.draftId) showToast('Restored your draft');
             }
 
@@ -3163,7 +3473,7 @@
             }
 
             async function startFresh() {
-                if (contentInput.value.trim()) {
+                if (getContent().trim()) {
                     const ok = await ConfirmDialog.showConfirm({
                         title: 'Start fresh?',
                         message: 'The current draft will be discarded.',
@@ -3178,10 +3488,11 @@
             }
 
             function continueToUpload() {
-                const content = contentInput.value;
+                const content = getContent();
                 if (!content.trim()) {
                     showToast('Add some content before continuing');
-                    contentInput.focus();
+                    if (codeEditor) codeEditor.focus();
+                    else contentInput.focus();
                     return;
                 }
                 let filename = filenameInput.value.trim();
@@ -3217,9 +3528,17 @@
                     sessionDirty = true;
                     scheduleDraftSave();
                 });
+                contentInput.addEventListener('keydown', (event) => {
+                    if (event.key !== 'Tab') return;
+                    event.preventDefault();
+                    const start = contentInput.selectionStart;
+                    const end = contentInput.selectionEnd;
+                    contentInput.setRangeText('  ', start, end, 'end');
+                });
                 filenameInput.addEventListener('input', () => {
                     sessionDirty = true;
                     scheduleDraftSave();
+                    updateCodeEditorLanguage();
                 });
                 window.addEventListener('beforeunload', () => {
                     if (modal.classList.contains('active')) saveDraftNow();
@@ -3234,6 +3553,7 @@
                 init,
                 loadDrafts,
                 removeDraft,
+                layout: () => codeEditor?.layout?.(),
                 isOpen: () => modal.classList.contains('active'),
             };
         })();
@@ -3313,7 +3633,7 @@
             let previewHtml = '';
 
             if (isImage) {
-                previewHtml = `<img src="${item.url}" style="width: 80px; height: 80px; object-fit: contain; margin-bottom: 4px;" />`;
+                previewHtml = `<img src="${item.url}" loading="lazy" decoding="async" style="width: 80px; height: 80px; object-fit: contain; margin-bottom: 4px;" />`;
             } else if (isText) {
                 previewHtml = `<div class="text-preview" style="width: 80px; height: 80px; font-size: 0.35rem; font-family: monospace; overflow: hidden; background: #f9f9f9; padding: 6px; border: 1px solid #ddd; text-align: left; white-space: pre-wrap; color: #333; line-height: 1.2;">…</div>`;
             } else {
@@ -3371,7 +3691,7 @@
                 CardPins.removePin('upload', item.url);
             }
 
-            if (isText) loadTextPreviewWhenVisible(wrapper, item.url);
+            if (isText) loadTextPreviewWhenVisible(wrapper, item.url, item.size);
 
             return wrapper;
         }
@@ -3395,7 +3715,15 @@
                     } catch (err) {
                         if (!err || err.status !== 404) throw err;
                     }
-                    await loadAccountMedia();
+                    pendingMediaUpdates.delete(item.mediaId);
+                    if (AppState.loadingAccount) pendingMediaDeletes.add(item.mediaId);
+                    const before = AppState.media.length;
+                    AppState.media = AppState.media.filter((media) => media.id !== item.mediaId);
+                    if (AppState.media.length < before && Number.isFinite(AppState.nextOffset)) {
+                        AppState.nextOffset = Math.max(0, AppState.nextOffset - 1);
+                    }
+                    CardPins.removePin('upload', item.url);
+                    renderActivityCards();
                 } else {
                     const response = await fetch(`${API_URL}/delete-file`, {
                         method: 'POST',
@@ -3435,6 +3763,348 @@
         let pendingUpdateItem = null;
         let updateDisplayValue = 'auto';
 
+        // ========== INLINE TEXT EDITOR ==========
+        const UPDATE_EDITOR_MAX_BYTES = 512 * 1024;
+        const TEXT_EDIT_MIME_PREFIXES = ['text/'];
+        const TEXT_EDIT_EXTENSIONS = new Set([
+            'txt', 'text', 'md', 'markdown', 'json', 'jsonc', 'html', 'htm', 'css',
+            'scss', 'less', 'js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'csv', 'tsv',
+            'xml', 'svg', 'yaml', 'yml', 'toml', 'ini', 'conf', 'log', 'sh', 'bash',
+            'zsh', 'py', 'rb', 'go', 'rs', 'java', 'kt', 'c', 'h', 'cpp', 'hpp',
+            'cs', 'php', 'sql', 'graphql', 'gql',
+        ]);
+        const TEXT_EDIT_MIMES = new Set([
+            'application/json', 'application/ld+json', 'application/xml',
+            'application/javascript', 'application/x-javascript',
+            'application/x-httpd-php', 'application/x-sh', 'application/x-yaml',
+            'application/yaml', 'image/svg+xml',
+        ]);
+        const TEXT_MIME_BY_EXT = {
+            txt: 'text/plain', text: 'text/plain', md: 'text/markdown',
+            markdown: 'text/markdown', json: 'application/json', jsonc: 'application/json',
+            html: 'text/html', htm: 'text/html', css: 'text/css', scss: 'text/x-scss',
+            less: 'text/x-less', js: 'text/javascript', mjs: 'text/javascript',
+            cjs: 'text/javascript', jsx: 'text/jsx', ts: 'text/typescript',
+            tsx: 'text/tsx', csv: 'text/csv', tsv: 'text/tab-separated-values',
+            xml: 'application/xml', svg: 'image/svg+xml', yaml: 'application/yaml',
+            yml: 'application/yaml', toml: 'application/toml', ini: 'text/plain',
+            conf: 'text/plain', log: 'text/plain', sh: 'application/x-sh',
+            bash: 'application/x-sh', zsh: 'application/x-sh', py: 'text/x-python',
+            rb: 'text/x-ruby', go: 'text/x-go', rs: 'text/x-rust',
+            java: 'text/x-java', kt: 'text/x-kotlin', c: 'text/x-c', h: 'text/x-c',
+            cpp: 'text/x-c++', hpp: 'text/x-c++', cs: 'text/x-csharp',
+            php: 'application/x-httpd-php', sql: 'application/sql',
+            graphql: 'application/graphql', gql: 'application/graphql',
+        };
+
+        let updateEditorHandle = null;
+        let editorModulePromise = null;
+        let updateEditorLoadId = 0;
+        let updateEditorAbort = null;
+        let updateEditorOriginal = '';
+        let updateEditorReady = false;
+        let updateEditorLoading = false;
+        let updateEditorTooLarge = false;
+        let updateClosePending = false;
+
+        const EDITOR_EXPANDED_KEY = 'tempfile_editor_expanded';
+
+        function isEditorExpanded() {
+            try {
+                return localStorage.getItem(EDITOR_EXPANDED_KEY) === '1';
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function applyEditorExpanded(expanded) {
+            const createCard = document.getElementById('editorModalCard');
+            const updateCard = document.getElementById('updateModalCard');
+            if (createCard) createCard.classList.toggle('editor-expanded', expanded);
+            if (updateCard) updateCard.classList.toggle('editor-expanded', expanded);
+
+            const buttons = [
+                document.getElementById('editorExpandBtn'),
+                document.getElementById('updateEditorExpandBtn'),
+            ];
+            buttons.forEach((btn) => {
+                if (!btn) return;
+                btn.textContent = expanded ? 'Collapse' : 'Expand';
+                btn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+            });
+
+            requestAnimationFrame(() => {
+                FileEditor.layout?.();
+                updateEditorHandle?.layout?.();
+                updateModalScrollState(document.getElementById('editorModal'));
+                updateModalScrollState(document.getElementById('updateModal'));
+            });
+        }
+
+        function toggleEditorExpanded() {
+            const next = !isEditorExpanded();
+            try {
+                localStorage.setItem(EDITOR_EXPANDED_KEY, next ? '1' : '0');
+            } catch (_) {
+                // Ignore storage failures.
+            }
+            applyEditorExpanded(next);
+        }
+
+        function initEditorExpandButtons() {
+            document.getElementById('editorExpandBtn')?.addEventListener('click', toggleEditorExpanded);
+            document.getElementById('updateEditorExpandBtn')?.addEventListener('click', toggleEditorExpanded);
+            applyEditorExpanded(isEditorExpanded());
+        }
+
+        function isTextMedia(media) {
+            const type = String(media?.contentType || '').toLowerCase().split(';')[0].trim();
+            const name = String(media?.name || '');
+            const ext = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
+            return TEXT_EDIT_MIME_PREFIXES.some((prefix) => type.startsWith(prefix)) ||
+                TEXT_EDIT_MIMES.has(type) ||
+                TEXT_EDIT_EXTENSIONS.has(ext);
+        }
+
+        function isTextEditableMedia(media) {
+            if (!isTextMedia(media)) return false;
+            const size = Number(media?.size);
+            return !Number.isFinite(size) || size <= UPDATE_EDITOR_MAX_BYTES;
+        }
+
+        function contentTypeForFilename(name, fallback) {
+            const lower = String(name || '').toLowerCase();
+            const dot = lower.lastIndexOf('.');
+            const ext = dot >= 0 ? lower.slice(dot + 1) : '';
+            return TEXT_MIME_BY_EXT[ext] || fallback || 'text/plain';
+        }
+
+        function getUpdateEditorValue() {
+            if (updateEditorHandle) return updateEditorHandle.getValue();
+            return document.getElementById('updateEditor')?.value || '';
+        }
+
+        function updateEditorDirty() {
+            if (!updateEditorReady) return false;
+            const row = document.getElementById('updateEditorRow');
+            if (!row || row.hidden) return false;
+            return getUpdateEditorValue() !== updateEditorOriginal;
+        }
+
+        function setUpdateEditorStatus(text) {
+            const el = document.getElementById('updateEditorStatus');
+            if (el) el.textContent = text || '';
+        }
+
+        function loadEditorModule() {
+            if (!editorModulePromise) {
+                editorModulePromise = import('./vendor/monaco-editor.js').catch((err) => {
+                    editorModulePromise = null;
+                    throw err;
+                });
+            }
+            return editorModulePromise;
+        }
+
+        async function readTextResponse(response, limit) {
+            if (!response.body) {
+                const text = await response.text();
+                if (new TextEncoder().encode(text).byteLength > limit) {
+                    throw new Error('This file is too large to edit here');
+                }
+                return text;
+            }
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let received = 0;
+            let text = '';
+            try {
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    received += value.byteLength;
+                    if (received > limit) {
+                        await reader.cancel();
+                        throw new Error('This file is too large to edit here');
+                    }
+                    text += decoder.decode(value, { stream: true });
+                }
+                text += decoder.decode();
+                return text;
+            } finally {
+                reader.releaseLock?.();
+            }
+        }
+
+        function updateFilePickerHint() {
+            const input = document.getElementById('updateFileInput');
+            const label = document.getElementById('updateFileName');
+            const row = document.getElementById('updateEditorRow');
+            if (!input || !label || !row) return;
+
+            const file = input.files[0] || null;
+            if (file) {
+                label.textContent = `Will replace with ${file.name} (${fmtSize(file.size)})` +
+                    (row.hidden ? '.' : ' — editor content will be ignored.');
+            } else if (updateEditorTooLarge) {
+                label.textContent = 'This file is too large to edit here — choose a replacement instead.';
+            } else if (!row.hidden) {
+                label.textContent = 'Optional — replaces the edited content.';
+            } else {
+                label.textContent = 'Leave empty to keep the current file.';
+            }
+        }
+
+        function invalidateUpdateEditor() {
+            updateEditorLoadId += 1;
+            if (updateEditorAbort) {
+                updateEditorAbort.abort();
+                updateEditorAbort = null;
+            }
+            if (updateEditorHandle) {
+                updateEditorHandle.destroy();
+                updateEditorHandle = null;
+            }
+            const host = document.getElementById('updateEditorHost');
+            if (host) {
+                host.hidden = true;
+                host.replaceChildren();
+            }
+            const textarea = document.getElementById('updateEditor');
+            if (textarea) {
+                textarea.value = '';
+                textarea.disabled = true;
+                textarea.hidden = false;
+                textarea.placeholder = 'Loading content…';
+            }
+            updateEditorOriginal = '';
+            updateEditorReady = false;
+            updateEditorLoading = false;
+            const help = document.getElementById('updateEditorHelp');
+            if (help) help.hidden = true;
+            setUpdateEditorStatus('');
+        }
+
+        function beginUpdateEditor(media) {
+            invalidateUpdateEditor();
+            const token = updateEditorLoadId;
+            loadUpdateEditor(media, token);
+        }
+
+        async function loadUpdateEditor(media, token) {
+            const row = document.getElementById('updateEditorRow');
+            const host = document.getElementById('updateEditorHost');
+            const textarea = document.getElementById('updateEditor');
+            if (!row || !host || !textarea) return;
+            if (!media?.url) {
+                setUpdateEditorStatus('File URL is missing — use Replace file instead.');
+                return;
+            }
+
+            updateEditorLoading = true;
+            updateEditorReady = false;
+            updateEditorOriginal = '';
+            textarea.disabled = true;
+            textarea.hidden = false;
+            textarea.value = '';
+            textarea.placeholder = 'Loading content…';
+            host.hidden = true;
+            setUpdateEditorStatus('Loading content…');
+
+            const controller = new AbortController();
+            updateEditorAbort = controller;
+
+            const contentPromise = (async () => {
+                let url = media.url;
+                try {
+                    const parsed = new URL(media.url, window.location.href);
+                    const isEphemeral = parsed.protocol === 'blob:' || parsed.protocol === 'data:';
+                    const isSigned = [...parsed.searchParams.keys()].some((key) => key.startsWith('X-Amz-'));
+                    if (!isEphemeral && !isSigned) {
+                        parsed.searchParams.set('_edit', String(Date.now()));
+                    }
+                    url = parsed.toString();
+                } catch (_) {
+                    // Keep the original URL.
+                }
+                const response = await fetch(url, {
+                    cache: 'no-store',
+                    signal: controller.signal,
+                });
+                if (!response.ok) {
+                    throw new Error(`Could not load file (${response.status})`);
+                }
+                return readTextResponse(response, UPDATE_EDITOR_MAX_BYTES);
+            })();
+
+            const modulePromise = loadEditorModule().catch((err) => {
+                console.warn('Editor failed to load:', err);
+                return null;
+            });
+
+            let content;
+            try {
+                content = await contentPromise;
+            } catch (err) {
+                if (token !== updateEditorLoadId) return;
+                updateEditorLoading = false;
+                updateEditorReady = false;
+                textarea.disabled = true;
+                textarea.placeholder = '';
+                setUpdateEditorStatus(
+                    err?.name === 'AbortError' ? '' : (err?.message || 'Could not load file content')
+                );
+                return;
+            }
+
+            if (token !== updateEditorLoadId) return;
+            const normalized = String(content).replace(/\r\n?/g, '\n');
+            textarea.value = normalized;
+            textarea.disabled = false;
+            textarea.hidden = false;
+            textarea.placeholder = '';
+            updateEditorOriginal = normalized;
+            updateEditorReady = true;
+            updateEditorLoading = false;
+            setUpdateEditorStatus('Loading editor…');
+
+            const module = await modulePromise;
+            if (token !== updateEditorLoadId) return;
+
+            if (!module) {
+                setUpdateEditorStatus('Using plain editor — code editor unavailable.');
+                return;
+            }
+
+            try {
+                const editorDoc = textarea.value;
+                host.hidden = false;
+                textarea.hidden = true;
+                updateEditorHandle = await module.createEditor({
+                    parent: host,
+                    doc: editorDoc,
+                    filename: media.name,
+                    contentType: media.contentType,
+                    onChange: () => {},
+                });
+                setUpdateEditorStatus('');
+                const help = document.getElementById('updateEditorHelp');
+                if (help) help.hidden = false;
+                requestAnimationFrame(() => {
+                    updateEditorHandle?.focus();
+                    updateModalScrollState(document.getElementById('updateModal'));
+                });
+            } catch (err) {
+                console.warn('Editor failed to create editor:', err);
+                host.hidden = true;
+                textarea.hidden = false;
+                const help = document.getElementById('updateEditorHelp');
+                if (help) help.hidden = true;
+                setUpdateEditorStatus('Using plain editor — code editor unavailable.');
+            }
+        }
+
         function findAppMedia(mediaId) {
             return AppState.media.find((media) => media.id === mediaId) || null;
         }
@@ -3442,8 +4112,18 @@
         function replaceAppMedia(media) {
             if (!media?.id) return;
             const index = AppState.media.findIndex((item) => item.id === media.id);
-            if (index >= 0) AppState.media[index] = media;
-            else AppState.media.unshift(media);
+            if (index >= 0) {
+                AppState.media[index] = media;
+            } else {
+                AppState.media.unshift(media);
+                // A new row shifts the server-side page window by one.
+                if (Number.isFinite(AppState.nextOffset)) {
+                    AppState.nextOffset += 1;
+                }
+            }
+            if (AppState.loadingAccount) {
+                pendingMediaUpdates.set(media.id, media);
+            }
         }
 
         function formatDateTime(ms) {
@@ -3577,7 +4257,6 @@
             setUpdateDisplayOption(media.disposition || 'auto');
             const fileInput = document.getElementById('updateFileInput');
             fileInput.value = '';
-            document.getElementById('updateFileName').textContent = 'Leave empty to keep the current file.';
             document.getElementById('updateProgress').hidden = true;
             document.getElementById('updateProgress').value = 0;
             const error = document.getElementById('updateError');
@@ -3587,6 +4266,27 @@
             confirm.disabled = false;
             confirm.textContent = 'Save';
 
+            const textLike = isTextMedia(media);
+            const editable = isTextEditableMedia(media);
+            const editorRow = document.getElementById('updateEditorRow');
+            editorRow.hidden = !editable;
+            document.getElementById('updateModalCard').classList.toggle('modal-card-wide', editable);
+            document.getElementById('updateModalCard').classList.toggle('editor-expanded', editable && isEditorExpanded());
+            document.getElementById('updateHint').textContent = editable
+                ? 'Edit the content below, or replace the whole file. The public link stays the same.'
+                : 'The public link stays the same when you replace the file.';
+            document.getElementById('updateReplaceLabel').textContent = editable
+                ? 'Or replace the whole file'
+                : 'Replace file';
+
+            if (editable) {
+                beginUpdateEditor(media);
+            } else {
+                invalidateUpdateEditor();
+            }
+            updateEditorTooLarge = textLike && !editable;
+            updateFilePickerHint();
+
             const modal = document.getElementById('updateModal');
             modal.classList.add('active');
             const content = modal.querySelector('.modal-content');
@@ -3595,11 +4295,27 @@
             drawModalBorder(modal);
         }
 
-        function closeUpdateModal() {
+        async function closeUpdateModal(force = false) {
+            if (updateClosePending) return;
+            if (!force && updateEditorDirty()) {
+                updateClosePending = true;
+                const ok = await ConfirmDialog.showConfirm({
+                    title: 'Discard changes?',
+                    message: 'Your edits to this file will be lost.',
+                    fileName: pendingUpdateItem?.name || '',
+                    danger: true,
+                });
+                updateClosePending = false;
+                if (!ok) return;
+            }
             pendingUpdateItem = null;
+            invalidateUpdateEditor();
+            updateEditorTooLarge = false;
+            document.getElementById('updateEditorRow').hidden = true;
             document.getElementById('updateModal').classList.remove('active');
             document.getElementById('updateFileInput').value = '';
             document.getElementById('updateProgress').hidden = true;
+            updateFilePickerHint();
         }
 
         async function confirmUpdate() {
@@ -3608,16 +4324,25 @@
             const media = findAppMedia(item.mediaId);
             if (!media) {
                 showToast('File is no longer available');
-                closeUpdateModal();
+                closeUpdateModal(true);
                 return;
             }
 
             const error = document.getElementById('updateError');
             const confirm = document.getElementById('updateConfirm');
             const progress = document.getElementById('updateProgress');
-            const replacement = document.getElementById('updateFileInput').files[0] || null;
+            const fileInput = document.getElementById('updateFileInput');
+            let replacement = fileInput.files[0] || null;
             const newName = document.getElementById('updateName').value.trim();
             const newDisposition = updateDisplayValue || 'auto';
+            const editorRow = document.getElementById('updateEditorRow');
+            const editorVisible = !editorRow.hidden;
+            const editorReady = editorVisible && updateEditorReady;
+            const editedText = editorReady ? getUpdateEditorValue() : '';
+            const contentChanged = editorReady && editedText !== updateEditorOriginal;
+            const nameChanged = newName !== media.name;
+            const dispositionChanged = newDisposition !== (media.disposition || 'auto');
+            const fromEditor = !replacement && contentChanged;
 
             error.hidden = true;
             error.textContent = '';
@@ -3637,11 +4362,26 @@
                 error.hidden = false;
                 return;
             }
+            if (editorVisible && updateEditorLoading && !replacement && !nameChanged && !dispositionChanged) {
+                error.textContent = 'Still loading the file content…';
+                error.hidden = false;
+                return;
+            }
 
-            const nameChanged = newName !== media.name;
-            const dispositionChanged = newDisposition !== (media.disposition || 'auto');
+            if (fromEditor) {
+                if (!editedText) {
+                    error.textContent = 'File content is empty';
+                    error.hidden = false;
+                    return;
+                }
+                const type = nameChanged
+                    ? contentTypeForFilename(newName, media.contentType)
+                    : (media.contentType || contentTypeForFilename(newName, 'text/plain'));
+                replacement = new File([editedText], newName || media.name, { type });
+            }
+
             if (!replacement && !nameChanged && !dispositionChanged) {
-                closeUpdateModal();
+                closeUpdateModal(true);
                 return;
             }
 
@@ -3684,7 +4424,10 @@
                 if (nameChanged) patch.name = truncateUtf8(newName, 120);
                 if (dispositionChanged) patch.disposition = newDisposition;
                 if (replacement) {
-                    patch.tags = mediaTagsFor(replacement, replacement.name);
+                    patch.tags = mediaTagsFor(
+                        replacement,
+                        fromEditor ? (newName || replacement.name) : replacement.name
+                    );
                 }
 
                 if (Object.keys(patch).length > 0) {
@@ -3692,9 +4435,9 @@
                 }
 
                 replaceAppMedia(completed);
-                closeUpdateModal();
+                closeUpdateModal(true);
                 renderActivityCards();
-                showToast(replacement ? 'File replaced' : 'File updated');
+                showToast(fromEditor ? 'File content updated' : replacement ? 'File replaced' : 'File updated');
             } catch (err) {
                 if (completed?.id) {
                     replaceAppMedia(completed);
@@ -3702,7 +4445,7 @@
                 }
 
                 if (err?.status === 404) {
-                    closeUpdateModal();
+                    closeUpdateModal(true);
                     await loadAccountMedia();
                     showToast('This file has already expired and was removed', 3500);
                 } else {
@@ -3742,7 +4485,7 @@
                 if (event.target === event.currentTarget) closeExtendModal();
             });
 
-            document.getElementById('updateCancel').addEventListener('click', closeUpdateModal);
+            document.getElementById('updateCancel').addEventListener('click', () => closeUpdateModal());
             document.getElementById('updateConfirm').addEventListener('click', confirmUpdate);
             document.getElementById('updateModal').addEventListener('click', (event) => {
                 if (event.target === event.currentTarget) closeUpdateModal();
@@ -3750,14 +4493,20 @@
             document.querySelectorAll('#updateDisplayOptions .display-option').forEach((button) => {
                 button.addEventListener('click', () => setUpdateDisplayOption(button.dataset.display));
             });
-            document.getElementById('updateFileInput').addEventListener('change', (event) => {
-                const file = event.target.files[0];
-                const label = document.getElementById('updateFileName');
-                if (!file) {
-                    label.textContent = 'Leave empty to keep the current file.';
-                    return;
+            document.getElementById('updateFileInput').addEventListener('change', updateFilePickerHint);
+            document.getElementById('updateEditor').addEventListener('keydown', (event) => {
+                if (event.key !== 'Tab') return;
+                event.preventDefault();
+                const textarea = event.target;
+                const start = textarea.selectionStart;
+                const end = textarea.selectionEnd;
+                textarea.setRangeText('  ', start, end, 'end');
+            });
+            document.getElementById('updateModal').addEventListener('keydown', (event) => {
+                if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+                    event.preventDefault();
+                    confirmUpdate();
                 }
-                label.textContent = `Will replace with ${file.name} (${fmtSize(file.size)})`;
             });
 
             document.addEventListener('keydown', (event) => {
@@ -4043,6 +4792,7 @@
         }
 
         FileEditor.init();
+        initEditorExpandButtons();
         renderActivityCards();
 
         // ========== COMMAND PALETTE ==========
@@ -4828,7 +5578,8 @@
 
                 if (result.source === 'pico') {
                     wrapper.remove();
-                    await loadAccountMedia();
+                    replaceAppMedia(result.media);
+                    scheduleRenderActivityCards(80);
                 } else {
                     let uploads = getUploadHistory().filter((upload) => upload.url !== result.url);
                     uploads.unshift({
@@ -4840,7 +5591,7 @@
                     });
                     localStorage.setItem(HISTORY_KEY, JSON.stringify(uploads.slice(0, 50)));
                     wrapper.remove();
-                    renderActivityCards();
+                    scheduleRenderActivityCards(80);
                 }
 
                 showToast('✓ File uploaded successfully!');
@@ -4863,9 +5614,14 @@
             }
         }
 
-        function loadTextPreviewWhenVisible(wrapper, url) {
+        function loadTextPreviewWhenVisible(wrapper, url, size) {
             const preview = wrapper.querySelector('.text-preview');
             if (!preview) return;
+            const bytes = Number(size);
+            if (Number.isFinite(bytes) && bytes > 256 * 1024) {
+                preview.textContent = 'Preview unavailable';
+                return;
+            }
             const run = () => {
                 fetch(url)
                     .then((r) => r.text())
